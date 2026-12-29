@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revisão 4º Bimestre – 3ª Série E.M. | Filosofia e Sociologia</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --filo-primary: #1e3a8a;
+    --filo-light: #eff6ff;
+    --filo-border: #bfdbfe;
+    --socio-primary: #065f46;
+    --socio-light: #ecfdf5;
+    --socio-border: #a7f3d0;
+    --accent: #d97706;
+    --accent-light: #fffbeb;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding-bottom: 60px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #065f46 100%);
+    color: #fff;
+    padding: 36px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  header h1 { font-size: 2rem; margin-bottom: 8px; letter-spacing: -0.5px; }
+  header p { font-size: 1.05rem; opacity: 0.9; }
+  .badge-bar {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: rgba(255,255,255,0.16);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  nav.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    background: #fff;
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: 2px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { background: #e2e8f0; }
+  .tab-btn.active[data-target="all"] { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .tab-btn.active[data-target="filo"] { background: var(--filo-primary); color: #fff; border-color: var(--filo-primary); }
+  .tab-btn.active[data-target="socio"] { background: var(--socio-primary); color: #fff; border-color: var(--socio-primary); }
+  .tab-btn.active[data-target="simulado"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .container {
+    max-width: 1020px;
+    margin: 28px auto;
+    padding: 0 20px;
+  }
+  .section-block { margin-bottom: 36px; }
+  .discipline-header {
+    padding: 16px 22px;
+    border-radius: 10px;
+    color: #fff;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .discipline-header.filo { background: var(--filo-primary); }
+  .discipline-header.socio { background: var(--socio-primary); }
+  .discipline-header.simulado { background: var(--accent); }
+  .discipline-header h2 { font-size: 1.45rem; }
+  .discipline-header span { font-size: 0.9rem; opacity: 0.9; font-weight: 500; }
+
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .card.filo-card { border-top: 5px solid var(--filo-primary); }
+  .card.socio-card { border-top: 5px solid var(--socio-primary); }
+  .card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+  .ref-tag {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+  }
+  .filo-tag { background: var(--filo-light); color: var(--filo-primary); border: 1px solid var(--filo-border); }
+  .socio-tag { background: var(--socio-light); color: var(--socio-primary); border: 1px solid var(--socio-border); }
+
+  h4 {
+    font-size: 1.08rem;
+    margin: 18px 0 8px 0;
+    color: #1e293b;
+    border-left: 4px solid #94a3b8;
+    padding-left: 10px;
+  }
+  .filo-card h4 { border-left-color: var(--filo-primary); color: var(--filo-primary); }
+  .socio-card h4 { border-left-color: var(--socio-primary); color: var(--socio-primary); }
+
+  ul, ol { margin-left: 22px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; }
+  p { margin-bottom: 12px; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 14px 0;
+  }
+  .mini-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .mini-box strong.title {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+  .callout {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 14px 0;
+    font-size: 0.95rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.93rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  th { background: #f1f5f9; font-weight: 700; }
+
+  /* Simulado Interativo */
+  .quiz-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .quiz-meta {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .quiz-question {
+    font-weight: 600;
+    font-size: 1.02rem;
+    margin-bottom: 12px;
+  }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option-btn {
+    text-align: left;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #f8fafc;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.15s;
+  }
+  .option-btn:hover:not(:disabled) { background: #e2e8f0; }
+  .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .option-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    display: none;
+  }
+  .feedback.show { display: block; background: #f1f5f9; border-left: 4px solid #475569; }
+  .score-box {
+    background: #0f172a;
+    color: #fff;
+    padding: 18px 24px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .reset-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Guia de Revisão – 4º Bimestre</h1>
+  <p>Filosofia e Sociologia • 3ª Série do Ensino Médio</p>
+  <div class="badge-bar">
+    <span class="badge">Prof. Felipe Ramos</span>
+    <span class="badge">Ser Humano, Cultura e Trabalho</span>
+    <span class="badge">Democracia, Direitos Humanos e Cidadania</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-target="all" onclick="filterSection('all', this)">Tudo (Revisão Completa)</button>
+  <button class="tab-btn" data-target="filo" onclick="filterSection('filo', this)">Filosofia (Ser Humano, Cultura e Trabalho)</button>
+  <button class="tab-btn" data-target="socio" onclick="filterSection('socio', this)">Sociologia (Democracia, DH e Cidadania)</button>
+  <button class="tab-btn" data-target="simulado" onclick="filterSection('simulado', this)">Simulado Interativo (20 Questões)</button>
+</nav>
+
+<div class="container">
+
+  <!-- ==================== FILOSOFIA ==================== -->
+  <div id="sec-filo" class="section-block">
+    <div class="discipline-header filo">
+      <h2>FILOSOFIA – 4º Bimestre (3ª Série)</h2>
+      <span>Capítulos 7 e 9: Ser Humano e Cultura • O Trabalho</span>
+    </div>
+
+    <!-- INTEGRADA 1 FILOSOFIA: SER HUMANO E CULTURA -->
+    <div class="card filo-card">
+      <h3>Integrada 1: Ser Humano e Cultura (Capítulo 7)</h3>
+      <span class="ref-tag filo-tag">Referência: Ser Humano e Cultura 3S 4Bim.pptx (Cap. 7)</span>
+
+      <h4>1. O Ser Humano Entre Dois Mundos: Biosfera e Antroposfera</h4>
+      <p>Apesar de sua inferioridade física diante de outros animais e de também possuir instintos, o ser humano realiza uma síntese entre a <strong>biosfera</strong> (dimensão biológica/natural) e a <strong>antroposfera</strong> (mundo simbólico, técnico e cultural produzido pela ação humana).</p>
+      <ul>
+        <li><strong>Pontos de transição da natureza para a cultura:</strong> A passagem e a especificidade humana destacam-se pela <strong>linguagem</strong> (como enfatiza <em>Claude Lévi-Strauss</em>) e pelo <strong>trabalho</strong> (como destaca <em>Karl Marx</em>).</li>
+      </ul>
+
+      <h4>2. Sentidos e Características da Cultura, Invisibilidade Cultural e Ideologia</h4>
+      <div class="grid-2">
+        <div class="mini-box">
+          <strong class="title">Sentidos e Traços da Cultura</strong>
+          <ul>
+            <li><strong>Significados:</strong> (a) cultivo/criação em laboratório científico; (b) erudição e refinamento intelectual; (c) formação integral do humano rumo às suas capacidades máximas (<em>paideia</em> grega).</li>
+            <li><strong>Características:</strong> adquirida pela aprendizagem, transmitida de geração em geração, criação exclusiva dos seres humanos, múltipla e dinâmica (se modifica ao longo do tempo, como na moda).</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <strong class="title">Invisibilidade Cultural e Ideologia</strong>
+          <ul>
+            <li>A cultura costuma operar de modo "invisível" no cotidiano, tornando-se mais perceptível no confronto com outras culturas — onde se contrapõem <strong>xenofobia</strong> e <strong>relativismo cultural</strong>.</li>
+            <li><strong>Ideologia:</strong> conjunto de ideias que promovem o "mascaramento" ou dissimulação da realidade social.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>3. O Que é o Ser Humano? Concepções Filosóficas ao Longo da História</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Filósofo / Corrente</th>
+            <th>Concepção de Ser Humano</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Platão e Aristóteles</strong></td>
+            <td><strong>Platão:</strong> tripartição da alma (dimensão imaterial do ser humano). <strong>Aristóteles:</strong> as três almas (vegetativa, sensitiva e racional) enquanto forma do corpo.</td>
+          </tr>
+          <tr>
+            <td><strong>René Descartes</strong></td>
+            <td><strong>Dualismo psicofísico:</strong> distinção entre corpo (<em>res extensa</em>) e alma/mente pensante (<em>res cogitans</em>).</td>
+          </tr>
+          <tr>
+            <td><strong>Hobbes vs. Rousseau</strong></td>
+            <td>Debate sobre o ser humano no <strong>estado de natureza</strong> (conflito e necessidade de pacto em Hobbes vs. bondade natural e corrupção pela sociedade em Rousseau).</td>
+          </tr>
+          <tr>
+            <td><strong>Karl Marx e Jean-Paul Sartre</strong></td>
+            <td>Busca do <strong>ser humano "concreto"</strong>: situado nas relações materiais, históricas e sociais (Marx) e definido pela existência e liberdade de escolha (Sartre).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- INTEGRADA 2 FILOSOFIA: TRABALHO -->
+    <div class="card filo-card">
+      <h3>Integrada 2: O Trabalho, Alienação e Sociedade de Consumo (Capítulo 9)</h3>
+      <span class="ref-tag filo-tag">Referência: Trabalho 3S 4Bim.pptx (Cap. 9) + Estudo de Caso Neymar/PSG e Puma & Vídeo Revolução Industrial</span>
+
+      <h4>1. Visões sobre o Trabalho e Sua Evolução Histórica</h4>
+      <p>O <strong>trabalho</strong> é uma atividade tipicamente humana que admite uma dupla leitura filosófica e atravessa transformações profundas da Pré-História à Idade Contemporânea (com destaque para a Revolução Industrial).</p>
+      <div class="grid-2">
+        <div class="mini-box">
+          <strong class="title">Visão Positiva do Trabalho</strong>
+          <ul>
+            <li>Expandir energia, desenvolver a criatividade e realizar potencialidades humanas.</li>
+            <li>Garantir a manutenção e a satisfação da vida, além de desenvolver a coletividade humana.</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <strong class="title">Visão Negativa do Trabalho</strong>
+          <ul>
+            <li>Trabalho como atividade predatória voltada ao lucro de alguns sobre muitos.</li>
+            <li>Instrumento de <strong>alienação</strong> e dominação de uma classe (dominada) por outra (dominante).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>2. Alienação (Direito, Psicologia, Filosofia — Hegel e Marx) e Cultura de Consumo</h4>
+      <ul>
+        <li><strong>Sentidos de alienação:</strong> (a) <em>Direito</em>: transferência de um bem a outra pessoa ou instituição; (b) <em>Psicologia</em>: estado patológico em que o indivíduo se torna "estranho" a si mesmo; (c) <em>Filosofia</em>: processo pelo qual os atos de um indivíduo são dirigidos por outros.</li>
+        <li><strong>Hegel vs. Marx:</strong> Para <strong>Hegel</strong>, o trabalho/produção é a objetificação (exteriorização) do pensamento/espírito humano; para <strong>Marx</strong>, no capitalismo o trabalho alienado impede o trabalhador de se identificar com sua própria produção e criação.</li>
+        <li><strong>Mercado de personalidades, publicidade, consumo/status e neofilismo:</strong> No <em>mercado de personalidades</em>, a pessoa passa a ser avaliada pelo que oferece comercialmente (ilustrado nos estudos de caso sobre o impacto comercial e de marketing da marca Neymar no PSG e na Puma); a <em>publicidade</em> estimula o senso de desejo e necessidade; o <em>consumo</em> opera como signo de <em>status</em> social; e o <em>neofilismo</em> impulsiona a busca incessante pelo novo e o descarte do que se torna "obsoleto".</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== SOCIOLOGIA ==================== -->
+  <div id="sec-socio" class="section-block">
+    <div class="discipline-header socio">
+      <h2>SOCIOLOGIA – 4º Bimestre (3ª Série)</h2>
+      <span>Capítulos 11 e 12: Democracia e Direitos Humanos • Cidadania</span>
+    </div>
+
+    <!-- INTEGRADA 1 SOCIOLOGIA: DEMOCRACIA E DIREITOS HUMANOS -->
+    <div class="card socio-card">
+      <h3>Integrada 1: Democracia e Direitos Humanos (Capítulo 11)</h3>
+      <span class="ref-tag socio-tag">Referência: Democracia e Direitos Humanos 3S 4Bim.pptx (Cap. 11) + Hobsbawm, Hoppe & Olavo de Carvalho</span>
+
+      <h4>1. A Construção Histórica da Democracia e Leituras Contemporâneas</h4>
+      <p>A trajetória da democracia atravessa a <strong>Democracia grega</strong> (participação direta restrita aos cidadãos atenienses), a <strong>República Romana</strong> e a <strong>Democracia liberal moderna</strong> (representação, eleições e limites constitucionais), sendo debatida no século XX e XXI por diferentes perspectivas teóricas:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Autor / Referência</th>
+            <th>Tese Central Trabalhada em Aula</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Eric Hobsbawm</strong></td>
+            <td>No "breve século XX", a democracia afirma-se como critério universal de <strong>legitimidade política</strong> frente a regimes autoritários e amplia seu significado para além do voto, incorporando demandas de igualdade, inclusão e justiça social.</td>
+          </tr>
+          <tr>
+            <td><strong>Hans-Hermann Hoppe</strong></td>
+            <td>Em <em>Democracia: o deus que falhou</em>, critica a <strong>preferência temporal alta</strong> (foco no curto prazo) de governantes temporários e a "socialização do poder público", que incentivaria endividamento, expansão estatal e disputa por privilégios.</td>
+          </tr>
+          <tr>
+            <td><strong>Olavo de Carvalho</strong></td>
+            <td>Em <em>O Jardim das Aflições</em> e no ensaio sobre <em>Revolução</em>, sustenta que o <strong>engrandecimento do Estado corresponde à diminuição do homem interior</strong> (perda de autogoverno moral e tutela burocrática/ideológica), distinguindo movimentos limitadores do poder (como Inglaterra 1688 e EUA) de revoluções concentradoras de poder (como França 1789 e Rússia).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>2. Marcos Históricos dos Direitos Humanos</h4>
+      <ul>
+        <li><strong>Declaração dos Direitos do Homem e do Cidadão (1789):</strong> Marco da Revolução Francesa centrado nas liberdades individuais, na igualdade jurídica e no direito individual à propriedade.</li>
+        <li><strong>Declaração Universal dos Direitos Humanos (1948):</strong> Promulgada pela ONU no pós-Segunda Guerra Mundial, universaliza direitos civis, políticos, econômicos, sociais e culturais.</li>
+        <li><strong>Conferência Mundial sobre os Direitos Humanos de Viena (1993):</strong> Reafirma a universalidade, indivisibilidade e interdependência dos direitos humanos no mundo pós-Guerra Fria (articulada em aula também ao debate sobre globalismo).</li>
+      </ul>
+    </div>
+
+    <!-- INTEGRADA 2 SOCIOLOGIA: CIDADANIA -->
+    <div class="card socio-card">
+      <h3>Integrada 2: Cidadania, Estado Moderno e Desafios Contemporâneos (Capítulo 12)</h3>
+      <span class="ref-tag socio-tag">Referência: Cidadania 3S 4Bim.pptx (Cap. 12) + Texto Primeira Guerra Mundial & Vídeo Era das IAs</span>
+
+      <h4>1. Formação dos Estados Nacionais, Nacionalismo e Séculos XIX–XX</h4>
+      <p>A cidadania moderna vincula-se à política renascentista, à <strong>unificação dos feudos</strong> sob um mesmo governo, lei e força militar — dando origem ao <strong>Estado Moderno</strong> — e à consolidação do <strong>nacionalismo</strong> como elo da vida pública.</p>
+      <ul>
+        <li><strong>O Estado como instituição geopolítica central (séculos XIX e XX):</strong> A tensão entre a antiga ordem monárquica internacionalista europeia e a ascensão dos nacionalismos desemboca na <strong>Primeira Guerra Mundial (1914–1918)</strong>, conflito que derrubou quatro impérios, transformou o mapa geopolítico e abriu caminho para o século das democracias de massa e dos regimes totalitários.</li>
+      </ul>
+
+      <h4>2. Cidadania no Mundo Contemporâneo: Papel do Estado, Globalização e Era das IAs</h4>
+      <div class="grid-2">
+        <div class="mini-box">
+          <strong class="title">Papel do Estado: Liberalismo e Socialismo</strong>
+          <ul>
+            <li><strong>Liberalismo:</strong> ênfase nas liberdades individuais, propriedade privada, livre iniciativa e limitação da intervenção estatal.</li>
+            <li><strong>Socialismo:</strong> ênfase na igualdade social, regulação ou propriedade coletiva e atuação forte do Estado na redistribuição e proteção social.</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <strong class="title">Desafios Atuais da Cidadania</strong>
+          <ul>
+            <li><strong>Globalização crescente e integração entre países</strong>, redefinindo soberanias e gerando uma <strong>nova territorialidade</strong>.</li>
+            <li><strong>Pluralismo e trivialização</strong> cultural/política, <strong>impasses para o desenvolvimento</strong> e transformações econômicas e sociais trazidas pela <strong>era das Inteligências Artificiais (IAs)</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SIMULADO INTERATIVO ==================== -->
+  <div id="sec-simulado" class="section-block">
+    <div class="discipline-header simulado">
+      <h2>SIMULADO INTERATIVO DE REVISÃO</h2>
+      <span>20 Questões (10 de Filosofia + 10 de Sociologia) • Gabarito Comentado</span>
+    </div>
+
+    <div class="score-box">
+      <div>
+        <strong>Desempenho:</strong> <span id="score-text">0 de 20 respondidas (0 acertos)</span>
+      </div>
+      <button class="reset-btn" onclick="resetQuiz()">Reiniciar Simulado</button>
+    </div>
+
+    <div id="quiz-container"></div>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  // ================= FILOSOFIA (10 QUESTÕES) =================
+  {
+    area: "Filosofia • Ser Humano e Cultura (Cap. 7)",
+    q: "1. Na Aula 1 (Ser Humano e Cultura), o ser humano é definido como um ser entre dois mundos, realizando uma síntese entre:",
+    options: [
+      "a) O mundo inteligível das ideias imutáveis e o mundo sensível das cópias imperfeitas.",
+      "b) A biosfera (dimensão biológica e natural) e a antroposfera (mundo simbólico, técnico e cultural).",
+      "c) A esfera jurídica das leis escritas e a esfera teológica dos dogmas revelados.",
+      "d) O determinismo genético absoluto e a ausência completa de instintos biológicos."
+    ],
+    answer: 1,
+    explanation: "Correta: B. O ser humano articula sua base biológica (biosfera) à criação cultural e simbólica (antroposfera)."
+  },
+  {
+    area: "Filosofia • Ser Humano e Cultura (Cap. 7)",
+    q: "2. Quais elementos e autores são apontados na apresentação como 'pontos de transição' da natureza para a cultura?",
+    options: [
+      "a) A hereditariedade genética (com Gregor Mendel) e a gravitação universal (com Isaac Newton).",
+      "b) A intuição mística (com Santo Agostinho) e a dúvida metódica (com René Descartes).",
+      "c) A linguagem (com Claude Lévi-Strauss) e o trabalho (com Karl Marx).",
+      "d) A divisão dos poderes (com Montesquieu) e o contrato social (com Thomas Hobbes)."
+    ],
+    answer: 2,
+    explanation: "Correta: C. Os slides destacam Lévi-Strauss (linguagem) e Karl Marx (trabalho) como marcos da transição humana."
+  },
+  {
+    area: "Filosofia • Ser Humano e Cultura (Cap. 7)",
+    q: "3. Como a Aula 2 diferencia 'xenofobia' de 'relativismo cultural' diante da chamada 'invisibilidade cultural'?",
+    options: [
+      "a) A xenofobia consiste no estudo antropológico das línguas estrangeiras; o relativismo cultural defende a superioridade da própria civilização.",
+      "b) Ambos designam atitudes equivalentes de indiferença diante das diferenças entre sociedades e costumes.",
+      "c) O relativismo cultural impõe normas universais únicas a todos os povos; a xenofobia promove a integração irrestrita entre culturas.",
+      "d) A xenofobia rejeita e hostiliza o estrangeiro/diferente a partir da própria cultura; o relativismo cultural busca compreender outras culturas em seus próprios contextos sem hierarquizá-las."
+    ],
+    answer: 3,
+    explanation: "Correta: D. Diante do choque cultural, a xenofobia expressa aversão ao outro, enquanto o relativismo busca compreendê-lo."
+  },
+  {
+    area: "Filosofia • Ser Humano e Cultura (Cap. 7)",
+    q: "4. Qual definição de 'ideologia' aparece na Aula 2 do Capítulo 7?",
+    options: [
+      "a) O 'mascaramento' da realidade; um conjunto de ideias que dissimulam a realidade.",
+      "b) O processo de transmissão transparente e neutra dos conhecimentos científicos entre gerações.",
+      "c) A formação integral do cidadão grego na Antiguidade por meio da filosofia e das artes (paideia).",
+      "d) A capacidade biológica de adaptação dos organismos vivos às mudanças do ambiente natural."
+    ],
+    answer: 0,
+    explanation: "Correta: A. O slide define ideologia como mascaramento ou conjunto de ideias que dissimulam a realidade."
+  },
+  {
+    area: "Filosofia • Ser Humano e Cultura (Cap. 7)",
+    q: "5. Na Aula 3 (O que é o ser humano?), como se distinguem as abordagens de Descartes, Hobbes/Rousseau e Marx/Sartre?",
+    options: [
+      "a) Descartes afirma que o corpo e a mente formam uma única substância material; Hobbes e Rousseau negam o estado de natureza; Marx e Sartre defendem o idealismo platônico.",
+      "b) Descartes propõe o dualismo (corpo e alma); Hobbes e Rousseau debatem o estado de natureza; Marx e Sartre buscam o ser humano 'concreto'.",
+      "c) Todos concordam que a essência humana é fixa e determinada antes da existência histórica e das relações sociais.",
+      "d) Descartes estuda apenas a economia capitalista; Hobbes e Rousseau analisam a tripartição da alma; Marx e Sartre defendem o inatismo."
+    ],
+    answer: 1,
+    explanation: "Correta: B. Esses três eixos sintetizam o panorama histórico sobre a concepção de ser humano apresentado na Aula 3."
+  },
+  {
+    area: "Filosofia • Trabalho (Cap. 9)",
+    q: "6. Na Aula 1 do Capítulo 9 (O Trabalho), qual é o contraste entre a visão positiva e a visão negativa do trabalho?",
+    options: [
+      "a) Positiva: atividade voltada exclusivamente ao acúmulo privado de capital; Negativa: exercício livre da criatividade e realização das potencialidades humanas.",
+      "b) Ambas sustentam que o trabalho humano não difere em nada da atividade instintiva dos demais animais.",
+      "c) Positiva: realizar potencialidades, criatividade e manutenção/desenvolvimento da coletividade; Negativa: atividade predatória voltada ao lucro de alguns e instrumento de alienação de uma classe por outra.",
+      "d) Positiva: instrumento de dominação de uma classe sobre outra; Negativa: meio de emancipação coletiva e autossuficiência."
+    ],
+    answer: 2,
+    explanation: "Correta: C. Os slides contrapõem a dimensão criativa/realizadora do trabalho à sua dimensão alienante e exploradora."
+  },
+  {
+    area: "Filosofia • Trabalho (Cap. 9)",
+    q: "7. Como o conceito de 'alienação' é definido no âmbito filosófico na Aula 2?",
+    options: [
+      "a) Transferência formal da propriedade de um bem material a outra pessoa ou instituição jurídica.",
+      "b) Estado clínico e patológico em que o indivíduo perde o contato com a realidade e torna-se estranho a si mesmo.",
+      "c) Capacidade de produzir objetos artísticos de maneira autônoma sem qualquer mediação técnica.",
+      "d) Processo pelo qual os atos de um indivíduo são dirigidos por outros."
+    ],
+    answer: 3,
+    explanation: "Correta: D. A aula distingue os sentidos jurídico (transferência de bem), psicológico (tornar-se estranho a si mesmo) e filosófico (atos dirigidos por outros)."
+  },
+  {
+    area: "Filosofia • Trabalho (Cap. 9)",
+    q: "8. Qual diferença entre Hegel e Marx quanto ao trabalho e à alienação é destacada na apresentação?",
+    options: [
+      "a) Para Hegel, o trabalho/produção é a objetificação (exteriorização) do pensamento/espírito humano; para Marx, no capitalismo o trabalhador deixa de se identificar com sua produção/criação.",
+      "b) Para Hegel, o trabalho é sempre uma forma de exploração econômica; para Marx, o capitalismo elimina a separação entre produtor e produto.",
+      "c) Para Hegel, o trabalho não tem relação com a consciência ou o espírito; para Marx, o trabalho é uma atividade puramente contemplativa.",
+      "d) Ambos afirmam que a alienação desaparece automaticamente com o avanço da mecanização industrial."
+    ],
+    answer: 0,
+    explanation: "Correta: A. O slide contrapõe a objetificação do espírito em Hegel à alienação do produtor frente à mercadoria em Marx."
+  },
+  {
+    area: "Filosofia • Trabalho (Cap. 9)",
+    q: "9. O que significam 'mercado de personalidades' e 'neofilismo' na Aula 2 sobre trabalho e consumo?",
+    options: [
+      "a) Mercado de personalidades: troca de bens artesanais sem valor monetário; Neofilismo: preservação duradoura dos objetos antigos contra o descarte.",
+      "b) Mercado de personalidades: a pessoa tem valor pelo que oferece comercialmente; Neofilismo: busca constante pelo novo, descartando o que se torna 'obsoleto'.",
+      "c) Mercado de personalidades: regulamentação estatal das profissões liberais; Neofilismo: rejeição crítica às inovações tecnológicas e publicitárias.",
+      "d) Mercado de personalidades: valorização exclusiva das virtudes cívicas; Neofilismo: retorno aos métodos tradicionais de produção."
+    ],
+    answer: 1,
+    explanation: "Correta: B. Esses conceitos explicam a mercantilização da imagem pessoal (ilustrada pelo caso Neymar) e a obsolescência/consumo."
+  },
+  {
+    area: "Filosofia • Trabalho (Cap. 9)",
+    q: "10. Na sociedade capitalista analisada no Capítulo 9, qual papel exercem a publicidade e o consumo?",
+    options: [
+      "a) A publicidade limita-se a informar especificações técnicas neutras, e o consumo atende apenas às necessidades biológicas básicas.",
+      "b) A publicidade desestimula a troca de mercadorias, e o consumo reduz as diferenças de prestígio entre os grupos sociais.",
+      "c) A publicidade gera o senso de desejo/necessidade para vender mercadorias, e o consumo torna-se um signo de posição social (status).",
+      "d) Ambos atuam exclusivamente no setor agrícola tradicional, sem impacto sobre a identidade ou os desejos individuais."
+    ],
+    answer: 2,
+    explanation: "Correta: C. A aula vincula a publicidade à criação de desejos/necessidades e o consumo à demarcação de status social."
+  },
+
+  // ================= SOCIOLOGIA (10 QUESTÕES) =================
+  {
+    area: "Sociologia • Democracia e Direitos Humanos (Cap. 11)",
+    q: "11. Segundo a análise de Eric Hobsbawm trabalhada em aula, por que a democracia superou os regimes de força ao longo do 'breve século XX'?",
+    options: [
+      "a) Porque todas as ditaduras e regimes autoritários foram definitivamente extintos logo após a Primeira Guerra Mundial.",
+      "b) Porque a democracia restringiu-se ao voto censitário masculino e abandonou qualquer pauta de igualdade social.",
+      "c) Porque as monarquias absolutistas europeias reassumiram o controle político e legitimaram as eleições representativas.",
+      "d) Porque se consolidou como critério universal de legitimidade política e ampliou seu significado para além do voto, incorporando demandas por inclusão, igualdade e justiça social."
+    ],
+    answer: 3,
+    explanation: "Correta: D. Hobsbawm destaca a legitimidade democrática e a ampliação social do conceito de democracia."
+  },
+  {
+    area: "Sociologia • Democracia e Direitos Humanos (Cap. 11)",
+    q: "12. Qual crítica Hans-Hermann Hoppe formula à democracia moderna em 'Democracia: o deus que falhou'?",
+    options: [
+      "a) A de que governantes temporários operam com alta preferência temporal (foco no curto prazo) e promovem a 'socialização do poder público', gerando endividamento, expansão estatal e disputa por privilégios.",
+      "b) A de que os governantes eleitos administram o patrimônio público com visão de longo prazo superior à dos proprietários privados.",
+      "c) A de que a democracia moderna reduz continuamente os impostos, a dívida pública e o tamanho da máquina burocrática.",
+      "d) A de que o sufrágio universal elimina os conflitos distributivos e impede a atuação de grupos de interesse junto ao Estado."
+    ],
+    answer: 0,
+    explanation: "Correta: A. Hoppe aplica o conceito de preferência temporal para criticar o curto-prazismo fiscal e político das democracias modernas."
+  },
+  {
+    area: "Sociologia • Democracia e Direitos Humanos (Cap. 11)",
+    q: "13. Na reflexão de Olavo de Carvalho sobre 'O Jardim das Aflições' e o conceito de 'Revolução', o que significa a fórmula 'Engrandecimento do Estado = Diminuição do homem interior'?",
+    options: [
+      "a) Quanto mais o Estado expande suas funções administrativas, maior se torna a autonomia moral e espiritual de cada cidadão.",
+      "b) Quanto mais o indivíduo perde a ordem moral interior e o autogoverno, mais delega ao Estado a organização da vida, trocando a liberdade responsável pela tutela burocrática e ideológica.",
+      "c) As revoluções francesa e russa tiveram por objetivo principal limitar o poder central em favor das liberdades locais.",
+      "d) O crescimento da burocracia estatal fortalece o autogoverno individual e dispensa a tutela ideológica sobre a sociedade."
+    ],
+    answer: 1,
+    explanation: "Correta: B. O texto relaciona o crescimento estatal à perda de autogoverno interior e distingue revoluções concentradoras de poder (França, Rússia) de movimentos limitadores do poder (Inglaterra, EUA)."
+  },
+  {
+    area: "Sociologia • Democracia e Direitos Humanos (Cap. 11)",
+    q: "14. Qual fundamento histórico é destacado na Aula 2 para a Declaração dos Direitos do Homem e do Cidadão de 1789?",
+    options: [
+      "a) A abolição completa da propriedade privada e a coletivização estatal das terras agrícolas na Europa.",
+      "b) A criação da Organização das Nações Unidas (ONU) e dos tribunais penais internacionais permanentes.",
+      "c) O direito individual à propriedade (ao lado das liberdades civis e da igualdade perante a lei no contexto da Revolução Francesa).",
+      "d) A restauração dos privilégios fiscais e jurídicos hereditários da nobreza e do clero feudal."
+    ],
+    answer: 2,
+    explanation: "Correta: C. O slide da Aula 2 aponta o direito individual à propriedade como fundamento histórico da Declaração de 1789."
+  },
+  {
+    area: "Sociologia • Democracia e Direitos Humanos (Cap. 11)",
+    q: "15. Qual é a relação entre a Declaração Universal dos Direitos Humanos de 1948 e a Conferência Mundial sobre os Direitos Humanos de 1993 (Viena)?",
+    options: [
+      "a) A Conferência de Viena de 1993 revogou a Declaração de 1948 e substituiu os direitos humanos por acordos estritamente comerciais.",
+      "b) A Declaração de 1948 tratou apenas de direitos ambientais, enquanto a Conferência de 1993 criou pela primeira vez os direitos civis.",
+      "c) Ambas foram promulgadas no século XVIII durante as revoluções liberais atlânticas para limitar o poder absolutista.",
+      "d) A Declaração de 1948 estabeleceu um marco global de direitos no pós-guerra, e a Conferência de Viena de 1993 reafirmou a universalidade, indivisibilidade e interdependência dos direitos humanos no cenário contemporâneo."
+    ],
+    answer: 3,
+    explanation: "Correta: D. Os dois marcos consolidam e reafirmam a agenda internacional dos direitos humanos no século XX."
+  },
+  {
+    area: "Sociologia • Cidadania (Cap. 12)",
+    q: "16. Segundo a Aula 1 do Capítulo 12 (Cidadania), como se formou o Estado Moderno?",
+    options: [
+      "a) Pela unificação dos feudos sob um mesmo governo, lei e agente militar, articulando-se ao pensamento político renascentista e ao nacionalismo.",
+      "b) Pela descentralização de um único império continental em pequenos senhorios autônomos sem leis comuns.",
+      "c) Pela assinatura da Carta das Nações Unidas em 1945, que extinguiu as fronteiras e os exércitos nacionais.",
+      "d) Pela substituição dos governos civis por assembleias diretas inspiradas na democracia ateniense antiga."
+    ],
+    answer: 0,
+    explanation: "Correta: A. O slide sintetiza a formação do Estado Moderno pela centralização administrativa e militar sobre os antigos feudos."
+  },
+  {
+    area: "Sociologia • Cidadania (Cap. 12)",
+    q: "17. Qual papel o texto de Flávio Morgenstern ('Primeira Guerra Mundial') atribui ao conflito de 1914–1918 na transformação política do século XX?",
+    options: [
+      "a) Consolidou a antiga ordem monárquica europeia e fortaleceu os impérios Austro-Húngaro, Russo, Alemão e Otomano.",
+      "b) Foi o choque que destruiu a antiga ordem monárquica internacionalista europeia e quatro impérios, impulsionando o nacionalismo e abrindo caminho para o século da democracia e do socialismo.",
+      "c) Foi uma disputa colonial periférica sem impacto sobre as instituições políticas ou o mapa geopolítico europeu.",
+      "d) Encerrou definitivamente os movimentos nacionalistas e inaugurou um século sem regimes totalitários."
+    ],
+    answer: 1,
+    explanation: "Correta: B. O texto argumenta que a Primeira Guerra encerrou a velha ordem monárquica europeia e inaugurou a era política do século XX."
+  },
+  {
+    area: "Sociologia • Cidadania (Cap. 12)",
+    q: "18. Na Aula 2 (Cidadania no mundo contemporâneo), como se contrapõem liberalismo e socialismo quanto ao papel do Estado?",
+    options: [
+      "a) O liberalismo defende a estatização integral dos meios de produção e o socialismo defende a abolição completa de qualquer política social.",
+      "b) Ambos defendem o mesmo modelo de Estado mínimo, divergindo apenas quanto ao sistema eleitoral adotado.",
+      "c) O liberalismo defende liberdades individuais, propriedade privada e limitação da intervenção estatal; o socialismo defende maior atuação/regulação estatal ou propriedade coletiva visando a igualdade social.",
+      "d) Ambos propõem a dissolução imediata dos Estados nacionais e o retorno à organização política feudal."
+    ],
+    answer: 2,
+    explanation: "Correta: C. Os dois modelos representam concepções distintas sobre a extensão do Estado e a efetivação da cidadania."
+  },
+  {
+    area: "Sociologia • Cidadania (Cap. 12)",
+    q: "19. Quais fenômenos são apontados na Aula 2 como desafios da cidadania no mundo contemporâneo?",
+    options: [
+      "a) O isolamento comercial absoluto entre os países e o fim das migrações e redes transnacionais.",
+      "b) A homogeneização cultural completa do planeta e a eliminação dos impasses econômicos para o desenvolvimento.",
+      "c) O retorno ao sistema de estamentos hereditários e a abolição dos direitos civis e políticos.",
+      "d) Globalização crescente e integração entre os países, nova territorialidade, pluralismo e trivialização, e impasses para o desenvolvimento."
+    ],
+    answer: 3,
+    explanation: "Correta: D. Esses tópicos estruturam os slides finais da Aula 2 de Cidadania."
+  },
+  {
+    area: "Sociologia • Cidadania (Cap. 12)",
+    q: "20. Por que a atividade da Aula 2 inclui a discussão sobre 'A era das IAs' no estudo da cidadania contemporânea?",
+    options: [
+      "a) Porque os avanços em inteligência artificial e automação impactam o trabalho, o acesso à informação, a economia e os impasses do desenvolvimento e da participação cidadã na atualidade.",
+      "b) Porque as inteligências artificiais substituíram integralmente os parlamentos e tribunais desde a Revolução Industrial.",
+      "c) Porque as novas tecnologias digitais restringem-se ao entretenimento e não produzem efeitos sobre o emprego ou a política.",
+      "d) Porque o estudo sociológico da cidadania contemporânea exige o abandono das questões econômicas e sociais."
+    ],
+    answer: 0,
+    explanation: "Correta: A. A discussão conecta as transformações tecnológicas recentes aos desafios contemporâneos do desenvolvimento e da cidadania."
+  }
+];
+
+let answeredCount = 0;
+let correctCount = 0;
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  questions.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-item';
+    div.innerHTML = `
+      <div class="quiz-meta">${item.area}</div>
+      <div class="quiz-question">${item.q}</div>
+      <div class="options" id="opts-${idx}">
+        ${item.options.map((opt, oIdx) => `
+          <button class="option-btn" onclick="checkAnswer(${idx}, ${oIdx}, this)">${opt}</button>
+        `).join('')}
+      </div>
+      <div class="feedback" id="fb-${idx}">${item.explanation}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function checkAnswer(qIdx, selectedIdx, btn) {
+  const item = questions[qIdx];
+  const optsDiv = document.getElementById(`opts-${qIdx}`);
+  const buttons = optsDiv.querySelectorAll('.option-btn');
+  const fb = document.getElementById(`fb-${qIdx}`);
+
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if (i === item.answer) b.classList.add('correct');
+  });
+
+  if (selectedIdx === item.answer) {
+    correctCount++;
+  } else {
+    btn.classList.add('wrong');
+  }
+  answeredCount++;
+  fb.classList.add('show');
+  updateScore();
+}
+
+function updateScore() {
+  document.getElementById('score-text').textContent =
+    `${answeredCount} de ${questions.length} respondidas (${correctCount} acertos)`;
+}
+
+function resetQuiz() {
+  answeredCount = 0;
+  correctCount = 0;
+  updateScore();
+  renderQuiz();
+}
+
+function filterSection(target, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const filo = document.getElementById('sec-filo');
+  const socio = document.getElementById('sec-socio');
+  const sim = document.getElementById('sec-simulado');
+
+  if (target === 'all') {
+    filo.classList.remove('hidden');
+    socio.classList.remove('hidden');
+    sim.classList.remove('hidden');
+  } else if (target === 'filo') {
+    filo.classList.remove('hidden');
+    socio.classList.add('hidden');
+    sim.classList.add('hidden');
+  } else if (target === 'socio') {
+    filo.classList.add('hidden');
+    socio.classList.remove('hidden');
+    sim.classList.add('hidden');
+  } else if (target === 'simulado') {
+    filo.classList.add('hidden');
+    socio.classList.add('hidden');
+    sim.classList.remove('hidden');
+  }
+}
+
+renderQuiz();
+</script>
+</body>
+</html>

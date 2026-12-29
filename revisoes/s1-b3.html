@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revisão 3º Bimestre – 1ª Série E.M. | Filosofia e Sociologia</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --filo-primary: #1e3a8a;
+    --filo-light: #eff6ff;
+    --filo-border: #bfdbfe;
+    --socio-primary: #065f46;
+    --socio-light: #ecfdf5;
+    --socio-border: #a7f3d0;
+    --accent: #d97706;
+    --accent-light: #fffbeb;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding-bottom: 60px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #065f46 100%);
+    color: #fff;
+    padding: 36px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  header h1 { font-size: 2rem; margin-bottom: 8px; letter-spacing: -0.5px; }
+  header p { font-size: 1.05rem; opacity: 0.9; }
+  .badge-bar {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: rgba(255,255,255,0.16);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  nav.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    background: #fff;
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: 2px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { background: #e2e8f0; }
+  .tab-btn.active[data-target="all"] { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .tab-btn.active[data-target="filo"] { background: var(--filo-primary); color: #fff; border-color: var(--filo-primary); }
+  .tab-btn.active[data-target="socio"] { background: var(--socio-primary); color: #fff; border-color: var(--socio-primary); }
+  .tab-btn.active[data-target="simulado"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .container {
+    max-width: 1020px;
+    margin: 28px auto;
+    padding: 0 20px;
+  }
+  .section-block { margin-bottom: 36px; }
+  .discipline-header {
+    padding: 16px 22px;
+    border-radius: 10px;
+    color: #fff;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .discipline-header.filo { background: var(--filo-primary); }
+  .discipline-header.socio { background: var(--socio-primary); }
+  .discipline-header.simulado { background: var(--accent); }
+  .discipline-header h2 { font-size: 1.45rem; }
+  .discipline-header span { font-size: 0.9rem; opacity: 0.9; font-weight: 500; }
+
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .card.filo-card { border-top: 5px solid var(--filo-primary); }
+  .card.socio-card { border-top: 5px solid var(--socio-primary); }
+  .card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+  .ref-tag {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+  }
+  .filo-tag { background: var(--filo-light); color: var(--filo-primary); border: 1px solid var(--filo-border); }
+  .socio-tag { background: var(--socio-light); color: var(--socio-primary); border: 1px solid var(--socio-border); }
+
+  h4 {
+    font-size: 1.08rem;
+    margin: 18px 0 8px 0;
+    color: #1e293b;
+    border-left: 4px solid #94a3b8;
+    padding-left: 10px;
+  }
+  .filo-card h4 { border-left-color: var(--filo-primary); color: var(--filo-primary); }
+  .socio-card h4 { border-left-color: var(--socio-primary); color: var(--socio-primary); }
+
+  ul, ol { margin-left: 22px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; }
+  p { margin-bottom: 12px; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 14px 0;
+  }
+  .mini-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .mini-box strong.title {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+  .callout {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 14px 0;
+    font-size: 0.95rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.93rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  th { background: #f1f5f9; font-weight: 700; }
+
+  /* Simulado Interativo */
+  .quiz-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .quiz-meta {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .quiz-question {
+    font-weight: 600;
+    font-size: 1.02rem;
+    margin-bottom: 12px;
+  }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option-btn {
+    text-align: left;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #f8fafc;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.15s;
+  }
+  .option-btn:hover:not(:disabled) { background: #e2e8f0; }
+  .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .option-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    display: none;
+  }
+  .feedback.show { display: block; background: #f1f5f9; border-left: 4px solid #475569; }
+  .score-box {
+    background: #0f172a;
+    color: #fff;
+    padding: 18px 24px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .reset-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Guia de Revisão – 3º Bimestre</h1>
+  <p>Filosofia e Sociologia • 1ª Série do Ensino Médio</p>
+  <div class="badge-bar">
+    <span class="badge">Prof. Felipe Ramos</span>
+    <span class="badge">Helenismo, Greco-Romana, Patrística e Escolástica</span>
+    <span class="badge">Ação Social e Formas de Organização Social</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-target="all" onclick="filterSection('all', this)">Tudo (Revisão Completa)</button>
+  <button class="tab-btn" data-target="filo" onclick="filterSection('filo', this)">Filosofia (Helenismo, Patrística e Escolástica)</button>
+  <button class="tab-btn" data-target="socio" onclick="filterSection('socio', this)">Sociologia (Ação e Organização Social)</button>
+  <button class="tab-btn" data-target="simulado" onclick="filterSection('simulado', this)">Simulado Interativo (20 Questões)</button>
+</nav>
+
+<div class="container">
+
+  <!-- ==================== FILOSOFIA ==================== -->
+  <div id="sec-filo" class="section-block">
+    <div class="discipline-header filo">
+      <h2>FILOSOFIA – 3º Bimestre (1ª Série)</h2>
+      <span>Filosofia Helenística e Greco-Romana • Patrística • Escolástica</span>
+    </div>
+
+    <!-- EIXO 1 FILOSOFIA: HELENISMO E GRECO-ROMANA -->
+    <div class="card filo-card">
+      <h3>Eixo 1: Filosofia Helenística e Greco-Romana (Integrada 1)</h3>
+      <span class="ref-tag filo-tag">Referência: Filosofia Helenística e Greco-Romana 1S 3Bim.pptx (Cap. 12) + Mapas Mentais, Textos & Vídeos</span>
+
+      <h4>1. Contexto Histórico, Crise da Pólis e Filosofia como "Filosofia de Vida"</h4>
+      <p>O período helenístico emerge com a crise/fim da <em>pólis</em> grega clássica, a ascensão do Império Macedônico (Felipe II e Alexandre, o Grande) e a fusão entre culturas grega e oriental — tendo Alexandria como importante centro cultural, seguida pela expansão do Império Romano.</p>
+      <ul>
+        <li><strong>Foco no indivíduo e na <em>ataraxia</em>:</strong> Diante de grandes transformações políticas e culturais, a filosofia desloca o foco para a conduta individual, a tranquilidade/plenitude de espírito (<em>ataraxia</em>) e a autossuficiência, além de favorecer o florescimento de ciências particulares (como geometria com Euclides, mecânica com Arquimedes, astronomia e medicina).</li>
+      </ul>
+
+      <h4>2. Escolas Helenísticas e Desdobramentos Greco-Romanos</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Escola / Vertente</th>
+            <th>Síntese Doutrinária e Representantes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cinismo</strong></td>
+            <td>Associado a <strong>Diógenes de Sinope</strong>; propõe crítica radical às convenções e valores mundanos, desapego e autossuficiência.</td>
+          </tr>
+          <tr>
+            <td><strong>Epicurismo</strong></td>
+            <td>Fundado por <strong>Epicuro de Samos</strong> (e difundido em Roma por figuras como Lucrécio e Diógenes de Enoanda); busca a felicidade/tranquilidade pela superação de medos infundados (como morte e deuses) e pela medida dos prazeres.</td>
+          </tr>
+          <tr>
+            <td><strong>Estoicismo / Neo-Estoicismo</strong></td>
+            <td>Iniciado por <strong>Zenão de Cítio</strong> e desenvolvido no âmbito romano por <strong>Sêneca</strong>, <strong>Epicteto</strong> e <strong>Marco Aurélio</strong>; enfatiza a harmonia com a ordem cósmica/razão e a distinção entre o que depende de nós e o que não depende.</td>
+          </tr>
+          <tr>
+            <td><strong>Ceticismo e Neoplatonismo</strong></td>
+            <td>O ceticismo (<strong>Pirro de Élida</strong>) suspende juízos absolutos sobre aparências/certezas; no horizonte greco-romano também se destacam desdobramentos como o <strong>Neoplatonismo</strong> (<strong>Plotino</strong>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- EIXO 2 FILOSOFIA: PATRÍSTICA -->
+    <div class="card filo-card">
+      <h3>Eixo 2: Pensamento Cristão e Patrística (Integrada 1)</h3>
+      <span class="ref-tag filo-tag">Referência: Patrística 1S 3Bim.pptx (Cap. 13) + Santo Agostinho, São Justino, Ramos Cristãos & Vídeos</span>
+
+      <h4>1. Traços do Pensamento Cristão e Etapas da Patrística</h4>
+      <p>Na transição para a Filosofia Medieval (Capítulo 13), o pensamento cristão apresenta traços distintivos em relação à Antiguidade pagã — como o monoteísmo, Deus como fonte da lei moral, a noção de queda/pecado, a graça e a história orientada por um plano divino de salvação — articulando-se inicialmente nos <strong>Padres Apostólicos</strong> (séculos I e II, proximidade pastoral com a tradição apostólica) e nos <strong>Padres Apologistas</strong> (séculos II e III, defesa da fé diante de críticas e heresias, com nomes como <strong>São Justino</strong> e <strong>Tertuliano</strong>, e diferentes posturas frente à cultura pagã).</p>
+
+      <h4>2. Santo Agostinho: Fé, Razão, Iluminação, Livre-Arbítrio e as Duas Cidades</h4>
+      <div class="grid-2">
+        <div class="mini-box">
+          <strong class="title">Fé, Razão e Iluminação Divina</strong>
+          <ul>
+            <li><strong>Agostinho de Hipona</strong> (354–430 d.C.) dialoga com a tradição platônica/neoplatônica para elaborar uma síntese cristã.</li>
+            <li>Articula fé e razão (<em>crer para entender / entender para crer</em>) e destaca a <strong>iluminação divina</strong> interior como caminho para alcançar a verdade imutável.</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <strong class="title">Livre-Arbítrio, o Mal e as Cidades</strong>
+          <ul>
+            <li>Explica o mal não como substância criada por Deus, mas como afastamento/privação do bem associada ao <strong>livre-arbítrio</strong> e ao pecado, na dependência da graça divina.</li>
+            <li>Em <em>A Cidade de Deus</em>, contrapõe simbolicamente a <em>Cidade de Deus</em> e a <em>Cidade dos Homens</em> num momento de crise do Império Romano.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- EIXO 3 FILOSOFIA: ESCOLÁSTICA -->
+    <div class="card filo-card">
+      <h3>Eixo 3: Escolástica e Cultura Medieval (Integrada 2)</h3>
+      <span class="ref-tag filo-tag">Referência: Escolástica 1S 3Bim.pptx (Cap. 13) + 5 Vias de São Tomás, Universais, Feudalismo, Artes Liberais & Gótico</span>
+
+      <h4>1. Cronologia Medieval, Feudalismo, Universidades, Artes Liberais e Arte Gótica</h4>
+      <p>A Escolástica desenvolve-se ao longo da Idade Média — do período de formação monástica e reformas dos séculos X–XI (com nomes como <strong>Santo Anselmo</strong> e <strong>Pedro Abelardo</strong>) ao auge nos séculos XII–XIII (com <strong>Santo Tomás de Aquino</strong>, <strong>São Boaventura</strong> e <strong>Duns Escoto</strong>) até as transformações dos séculos XIV–XV e a queda de Constantinopla (1453).</p>
+      <ul>
+        <li><strong>Sociedade feudal e cultura:</strong> Estrutura marcada pela ruralização, posse/concessão de terras, relações de suserania e vassalagem e obrigações servis, ao lado da expansão urbana, das escolas e das primeiras <strong>universidades medievais</strong> (como Oxford, Paris e Bolonha), do currículo das <strong>Sete Artes Liberais</strong> (<em>Trivium</em>: gramática, retórica e lógica; <em>Quadrivium</em>: aritmética, geometria, astronomia e música) e da <strong>arquitetura gótica</strong> (verticalidade, vitrais, abóbadas ogivais e arcobotantes).</li>
+      </ul>
+
+      <h4>2. Questão dos Universais e São Tomás de Aquino (Razão, Sentidos e Cinco Vias)</h4>
+      <div class="grid-2">
+        <div class="mini-box">
+          <strong class="title">A Questão dos Universais</strong>
+          <ul>
+            <li>Debate medieval sobre o estatuto dos conceitos gerais/universais: <em>realismo exagerado</em> (ex. Guilherme de Champeaux / em parte Anselmo), <em>nominalismo</em> (ex. Roscelino e Guilherme de Ockham), <em>conceitualismo</em> (ex. Pedro Abelardo) e <em>realismo moderado</em> (Tomás de Aquino: <em>ante rem</em> na mente divina, <em>in re</em> nas coisas e <em>post rem</em> como conceito mental).</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <strong class="title">Tomismo e as Cinco Vias</strong>
+          <ul>
+            <li><strong>Santo Tomás de Aquino</strong> valoriza a experiência sensível e a razão aristotélica, definindo a verdade como adequação do intelecto à coisa.</li>
+            <li>Apresenta as <strong>cinco vias</strong> para demonstrar racionalmente a existência de Deus a partir dos efeitos sensíveis: (1) movimento (<em>primum movens</em>); (2) causa eficiente primeira; (3) contingência e ser necessário; (4) graus de perfeição; e (5) finalismo/ordem do cosmo.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SOCIOLOGIA ==================== -->
+  <div id="sec-socio" class="section-block">
+    <div class="discipline-header socio">
+      <h2>SOCIOLOGIA – 3º Bimestre (1ª Série)</h2>
+      <span>Capítulo 3: Os Seres Humanos Estão Imersos na Organização Social</span>
+    </div>
+
+    <!-- EIXO 1 SOCIOLOGIA: AÇÃO SOCIAL -->
+    <div class="card socio-card">
+      <h3>Eixo 1: Ação Social, Interação Social e Interação Padronizada (Integrada 1)</h3>
+      <span class="ref-tag socio-tag">Referência: Ação Social 1S 3Bim.pptx (Cap. 3) + Max Weber e Relações Sociais</span>
+
+      <h4>1. O que é Ação Social e Como Ela Se Diferencia de Outros Atos</h4>
+      <p>No Capítulo 3, a organização social é compreendida a partir da <strong>ação social</strong>, da <strong>interação social</strong> e dos padrões que se formam na convivência humana.</p>
+      <ul>
+        <li><strong>Orientação para o outro e sentido:</strong> A ação social ocorre quando o agente orienta seus atos para outras pessoas (atuando para, em direção a, contra ou a despeito de outros, tendo o outro em mente ou atribuindo-lhe importância).</li>
+        <li><strong>Perspectiva de Max Weber:</strong> Para Weber, a Sociologia volta-se à compreensão interpretativa da ação social dotada de sentido subjetivo e referida à conduta de outros (diferenciando-se de encontros casuais sem relação social estabelecida ou de meras ações imitativas sem sentido próprio).</li>
+        <li><strong>Tipos de ação social em Weber:</strong> <em>racional com relação a fins</em> (escolha de meios para atingir um fim), <em>racional com relação a valores</em> (orientada por convicção ética, religiosa, política ou estética), <em>afetiva</em> (movida por emoções/sentimentos) e <em>tradicional</em> (guiada por hábitos e costumes arraigados).</li>
+      </ul>
+
+      <h4>2. Interação Social Mútua e Interação Social Padronizada</h4>
+      <div class="grid-2">
+        <div class="mini-box">
+          <strong class="title">Interação Social (Ação Social Mútua)</strong>
+          <ul>
+            <li>Ocorre quando há ação recíproca entre duas ou mais pessoas — os agentes são ao mesmo tempo sujeito e alvo das ações sociais, e não apenas a soma de atos isolados.</li>
+            <li>A interação é fonte de socialização, causa de ações humanas e base de padrões e relações sociais.</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <strong class="title">Interação Social Padronizada</strong>
+          <ul>
+            <li>Acontece quando as interações se tornam mais regulares, previsíveis e organizadas segundo normas/padrões dentro de um grupo ou organização social.</li>
+            <li>Na comparação clássica entre Durkheim e Weber estudada em aula, enquanto Durkheim enfatiza os <em>fatos sociais</em> (exteriores, gerais e coercitivos), Weber foca a <em>ação social</em> e os <em>tipos ideais</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- EIXO 2 SOCIOLOGIA: FORMAS DE ORGANIZAÇÃO SOCIAL -->
+    <div class="card socio-card">
+      <h3>Eixo 2: Formas de Organização Social e Relações Sociais (Integrada 2)</h3>
+      <span class="ref-tag socio-tag">Referência: Formas de Organização Social 1S 3Bim.pptx (Cap. 3) + Relações Sociais.pdf</span>
+
+      <h4>1. Níveis e Formas de Organização Social</h4>
+      <p>Os seres humanos participam simultaneamente de diferentes níveis de organização social, que se articulam entre si e moldam rotinas, expectativas e vínculos.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Forma de Organização</th>
+            <th>Característica Principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Díade</strong></td>
+            <td>Relação direta entre duas pessoas (um par).</td>
+          </tr>
+          <tr>
+            <td><strong>Grupo social</strong></td>
+            <td>Conjunto de pessoas com interação frequente e algum grau de identificação ou vínculo compartilhado.</td>
+          </tr>
+          <tr>
+            <td><strong>Organização formal</strong></td>
+            <td>Agrupamento maior, estruturado e mais padronizado de regras, funções e procedimentos.</td>
+          </tr>
+          <tr>
+            <td><strong>Comunidade e Sociedade</strong></td>
+            <td>Unidades de convivência mais amplas ou autossuficientes (comunidade) e a forma mais abrangente de organização social (sociedade).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>2. Tensão Percebida ("Tolher") e Relações Sociais</h4>
+      <ul>
+        <li><strong>A organização social parece nos tolher:</strong> Como cada pessoa participa de várias díades e grupos inseridos em organizações, comunidades e sociedades, normas e expectativas coletivas frequentemente impõem limites e cobranças — o que pode parecer restritivo, mas também organiza a convivência e torna a vida social possível.</li>
+        <li><strong>Relações sociais:</strong> São o conjunto dinâmico de interações recíprocas entre indivíduos e grupos em espaços como família, escola, trabalho e redes sociais, podendo apresentar dimensões mais formais ou informais (e, na leitura weberiana vista no material de apoio, comunitárias ou associativas).</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Roteiro de Estudo no Livro (Cap. 3):</strong> As apresentações indicam a leitura e o resumo no caderno das <strong>pp. 43–46</strong> e <strong>pp. 46–50</strong> (Ação Social) e das <strong>pp. 51–57</strong> e <strong>pp. 57–59</strong> (Formas de Organização Social).
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SIMULADO INTERATIVO ==================== -->
+  <div id="sec-simulado" class="section-block">
+    <div class="discipline-header simulado">
+      <h2>SIMULADO INTERATIVO DE REVISÃO</h2>
+      <span>20 Questões (10 de Filosofia + 10 de Sociologia) • Gabarito Comentado</span>
+    </div>
+
+    <div class="score-box">
+      <div>
+        <strong>Desempenho:</strong> <span id="score-text">0 de 20 respondidas (0 acertos)</span>
+      </div>
+      <button class="reset-btn" onclick="resetQuiz()">Reiniciar Simulado</button>
+    </div>
+
+    <div id="quiz-container"></div>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  // ================= FILOSOFIA (10 QUESTÕES) =================
+  {
+    area: "Filosofia • Helenística e Greco-Romana",
+    q: "1. Qual contexto histórico e cultural marca o surgimento da filosofia helenística estudada no Capítulo 12?",
+    options: [
+      "a) A crise/fim da pólis grega clássica, a expansão macedônica (Felipe II e Alexandre, o Grande) e a fusão entre elementos gregos e orientais (com destaque para Alexandria).",
+      "b) A Revolução Industrial inglesa do século XVIII.",
+      "c) O surgimento das primeiras cidades-estado da Mesopotâmia antes da escrita.",
+      "d) O Iluminismo francês do século XVIII."
+    ],
+    answer: 0,
+    explanation: "Correta: A. O helenismo associa-se ao declínio da pólis clássica, à expansão alexandrina e ao encontro entre culturas grega e oriental."
+  },
+  {
+    area: "Filosofia • Helenística e Greco-Romana",
+    q: "2. Na filosofia helenística, o que expressa a busca pela 'ataraxia'?",
+    options: [
+      "a) A procura por serenidade, tranquilidade e plenitude de espírito diante das perturbações e incertezas da vida.",
+      "b) A obrigação de acumular riquezas materiais infinitas para ter valor moral.",
+      "c) A recusa de qualquer reflexão sobre a conduta individual.",
+      "d) A substituição da filosofia pela astrologia."
+    ],
+    answer: 0,
+    explanation: "Correta: A. A ataraxia designa a tranquilidade/imperturbabilidade da alma buscada pelas escolas helenísticas."
+  },
+  {
+    area: "Filosofia • Helenística e Greco-Romana",
+    q: "3. Qual associação entre escola/vertente e pensador corresponde ao material de Filosofia Helenística e Greco-Romana?",
+    options: [
+      "a) Cinismo: Diógenes de Sinope; Epicurismo: Epicuro de Samos; Estoicismo: Zenão de Cítio (e, em Roma, Sêneca, Epicteto e Marco Aurélio); Ceticismo: Pirro de Élida.",
+      "b) Cinismo: São Tomás de Aquino; Epicurismo: Émile Durkheim; Estoicismo: Max Weber; Ceticismo: Charles Cooley.",
+      "c) Cinismo: Aristóteles; Epicurismo: Santo Agostinho; Estoicismo: Victor de Aveyron; Ceticismo: Pedro Abelardo.",
+      "d) Todas as escolas foram fundadas por Alexandre, o Grande, em Roma."
+    ],
+    answer: 0,
+    explanation: "Correta: A. Cada uma dessas escolas e vertentes reúne os respectivos nomes clássicos e greco-romanos trabalhados em aula."
+  },
+  {
+    area: "Filosofia • Patrística",
+    q: "4. Entre os traços distintivos do pensamento cristão em contraste com o paganismo clássico apresentados na aula de Patrística, inclui-se:",
+    options: [
+      "a) O monoteísmo, Deus como fonte da lei moral, a noção de queda/pecado, a graça e uma visão histórica vinculada ao plano divino de salvação.",
+      "b) O politeísmo estrito e a negação de qualquer referência à Bíblia.",
+      "c) A ideia de que o mundo não tem nenhuma relação com Deus.",
+      "d) A exclusão completa de qualquer diálogo com a filosofia."
+    ],
+    answer: 0,
+    explanation: "Correta: A. A aula destaca esses eixos como características centrais do pensamento cristão."
+  },
+  {
+    area: "Filosofia • Patrística",
+    q: "5. Qual foi o papel dos Padres Apologistas (séculos II e III) na história do pensamento cristão?",
+    options: [
+      "a) Defender a fé cristã contra críticas, acusações e heresias, articulando argumentos e avaliando relações com a cultura pagã (com figuras como São Justino e Tertuliano).",
+      "b) Redigir os códigos jurídicos do Império Romano antigo.",
+      "c) Fundar a Sociologia moderna no século XIX.",
+      "d) Abandonar completamente os textos cristãos em favor do politeísmo."
+    ],
+    answer: 0,
+    explanation: "Correta: A. Os apologistas atuaram na defesa intelectual e doutrinária do cristianismo frente a ataques externos e heresias."
+  },
+  {
+    area: "Filosofia • Patrística",
+    q: "6. No pensamento de Santo Agostinho, como se articulam livre-arbítrio, o mal e a graça divina?",
+    options: [
+      "a) O mal não é uma realidade criada por Deus, mas afastamento/privação do bem relacionado ao livre-arbítrio e ao pecado, necessitando da graça divina para a salvação.",
+      "b) Deus cria diretamente o mal para punir os seres humanos sem qualquer relação com a liberdade.",
+      "c) O livre-arbítrio impede qualquer relação entre a alma e Deus.",
+      "d) A graça divina dispensa qualquer reflexão ética ou teológica."
+    ],
+    answer: 0,
+    explanation: "Correta: A. Agostinho compreende o mal como privação/afastamento do bem ligado ao livre-arbítrio e enfatiza a graça divina."
+  },
+  {
+    area: "Filosofia • Escolástica",
+    q: "7. Na educação medieval estudada na aula de Escolástica, o que compunha o 'Trivium' e o 'Quadrivium'?",
+    options: [
+      "a) O Trivium reunia gramática, retórica e lógica; o Quadrivium reunia aritmética, geometria, astronomia e música (as Sete Artes Liberais).",
+      "b) O Trivium reunia medicina, engenharia e direito; o Quadrivium reunia sociologia, economia e química.",
+      "c) Ambos eram compostos apenas por técnicas agrícolas medievais.",
+      "d) Eram apenas estilos de vitrais das catedrais góticas."
+    ],
+    answer: 0,
+    explanation: "Correta: A. As Sete Artes Liberais dividiam-se em Trivium (gramática, retórica, lógica) e Quadrivium (aritmética, geometria, astronomia, música)."
+  },
+  {
+    area: "Filosofia • Escolástica",
+    q: "8. Na chamada 'questão dos universais' da filosofia medieval, como se sintetizam as posições apresentadas no mapa mental?",
+    options: [
+      "a) Realismo exagerado, nominalismo, conceitualismo e realismo moderado (como a formulação de Tomás de Aquino sobre os universais ante rem, in re e post rem).",
+      "b) Apenas duas posições opostas sobre a agricultura feudal.",
+      "c) Uma discussão sobre a construção de navios no século XIX.",
+      "d) A negação de que existam palavras ou conceitos gerais."
+    ],
+    answer: 0,
+    explanation: "Correta: A. O debate dos universais envolve as vertentes realista, nominalista, conceitualista e do realismo moderado."
+  },
+  {
+    area: "Filosofia • Escolástica",
+    q: "9. Em São Tomás de Aquino, como se estrutura o caminho racional para conhecer a realidade e demonstrar a existência de Deus nas Cinco Vias?",
+    options: [
+      "a) Parte-se da experiência sensível e da razão para alcançar a verdade e argumentar, por cinco vias (movimento, causa eficiente, contingência, graus de perfeição e finalismo), até Deus como princípio primeiro.",
+      "b) Parte-se da rejeição total dos sentidos e da negação de qualquer causa.",
+      "c) Afirma-se que a razão humana é totalmente incapaz de investigar a realidade.",
+      "d) Reduz-se a filosofia apenas à arquitetura de castelos."
+    ],
+    answer: 0,
+    explanation: "Correta: A. Tomás de Aquino articula sentidos e razão e apresenta as cinco vias da existência de Deus."
+  },
+  {
+    area: "Filosofia • Escolástica",
+    q: "10. Quais características arquitetônicas e marcos históricos aparecem na aula de Escolástica?",
+    options: [
+      "a) A arquitetura gótica (verticalidade, vitrais, abóbadas ogivais e arcobotantes) e marcos históricos como o feudalismo e a queda de Constantinopla (1453).",
+      "b) Arranha-céus de vidro do século XXI e a Revolução Russa de 1917.",
+      "c) Pirâmides do Egito antigo e a democracia ateniense do século V a.C.",
+      "d) A invenção do automóvel a combustão."
+    ],
+    answer: 0,
+    explanation: "Correta: A. A aula aborda as catedrais góticas, o feudalismo e o fechamento do ciclo medieval com a queda de Constantinopla em 1453."
+  },
+
+  // ================= SOCIOLOGIA (10 QUESTÕES) =================
+  {
+    area: "Sociologia • Ação Social",
+    q: "11. Segundo o roteiro de Ação Social (Capítulo 3), quando ocorre uma 'ação social'?",
+    options: [
+      "a) Quando o agente orienta seus atos para outras pessoas — atuando para, em direção a, contra ou a despeito de outros, tendo o outro em mente ou atribuindo-lhe importância.",
+      "b) Quando um indivíduo dorme sozinho sem qualquer referência a outras pessoas.",
+      "c) Quando ocorre um fenômeno meteorológico como chuva ou vento.",
+      "d) Apenas quando duas pessoas colidem acidentalmente sem qualquer relação ou significado."
+    ],
+    answer: 0,
+    explanation: "Correta: A. A ação social pressupõe orientação do agir em relação a outras pessoas."
+  },
+  {
+    area: "Sociologia • Ação Social",
+    q: "12. Para Max Weber, o que define a Sociologia e a 'ação social'?",
+    options: [
+      "a) A Sociologia busca a compreensão interpretativa da ação social, entendida como conduta dotada de sentido subjetivo e voltada para a ação de outras pessoas.",
+      "b) A Sociologia estuda apenas leis biológicas hereditárias.",
+      "c) Toda ação humana, mesmo sem sentido ou sem orientação ao outro, é ação social.",
+      "d) A Sociologia proíbe qualquer análise do sentido atribuído pelos agentes."
+    ],
+    answer: 0,
+    explanation: "Correta: A. Weber define a ação social pela conduta com sentido subjetivo orientada em relação a outros."
+  },
+  {
+    area: "Sociologia • Ação Social",
+    q: "13. Quais são os quatro tipos de ação social sistematizados por Max Weber no material de apoio?",
+    options: [
+      "a) Ação racional com relação a fins, ação racional com relação a valores, ação afetiva e ação tradicional.",
+      "b) Ação mecânica, ação orgânica, ação anômica e ação altruísta.",
+      "c) Díade, grupo, comunidade e sociedade.",
+      "d) Trivium, quadrivium, feudalismo e escolástica."
+    ],
+    answer: 0,
+    explanation: "Correta: A. Weber classifica as ações sociais fundamentais nesses quatro tipos."
+  },
+  {
+    area: "Sociologia • Ação Social",
+    q: "14. O que distingue a 'interação social' (ação social mútua) da soma de ações isoladas?",
+    options: [
+      "a) Na interação social há reciprocidade entre duas ou mais pessoas — os agentes são simultaneamente sujeito e alvo das ações sociais, gerando socialização e padrões.",
+      "b) Na interação social as pessoas nunca se influenciam nem respondem umas às outras.",
+      "c) A interação social acontece apenas uma única vez na vida de alguém.",
+      "d) A interação social exclui qualquer vínculo ou padrão coletivo."
+    ],
+    answer: 0,
+    explanation: "Correta: A. A interação social supõe ação mútua entre agentes que se afetam reciprocamente."
+  },
+  {
+    area: "Sociologia • Ação Social",
+    q: "15. O que caracteriza a 'interação social padronizada'?",
+    options: [
+      "a) Quando as interações se tornam mais regulares, previsíveis e organizadas segundo padrões dentro de um grupo ou organização social.",
+      "b) Quando cada ato ocorre de forma totalmente aleatória e sem qualquer regra ou regularidade.",
+      "c) Quando desaparece qualquer relação entre os membros de um grupo.",
+      "d) Quando apenas máquinas interagem entre si."
+    ],
+    answer: 0,
+    explanation: "Correta: A. A interação padronizada refere-se à regularidade e previsibilidade das ações segundo padrões sociais."
+  },
+  {
+    area: "Sociologia • Formas de Organização Social",
+    q: "16. Na aula 'Formas de Organização Social', o que é uma 'díade' e o que é uma 'organização formal'?",
+    options: [
+      "a) Díade é a relação direta entre pares (duas pessoas); organização formal é um agrupamento maior e mais padronizado de regras e funções.",
+      "b) Díade é um país inteiro; organização formal é uma conversa casual entre dois amigos.",
+      "c) Díade é uma lei econômica; organização formal é um fenômeno natural.",
+      "d) Ambos significam exatamente a mesma coisa sem diferença de escala ou estrutura."
+    ],
+    answer: 0,
+    explanation: "Correta: A. A aula distingue díades (pares), grupos sociais, organizações formais, comunidades e sociedades."
+  },
+  {
+    area: "Sociologia • Formas de Organização Social",
+    q: "17. Qual é a sequência das formas de organização social apresentadas nos dois primeiros slides do tema?",
+    options: [
+      "a) Díade, grupo social, organização formal, comunidade e sociedade.",
+      "b) Família nuclear, tribo nômade, império e colônia.",
+      "c) Classe média, elite, proletariado e burguesia.",
+      "d) Escola, hospital, igreja e tribunal."
+    ],
+    answer: 0,
+    explanation: "Correta: A. Esses cinco termos estruturam a apresentação sobre formas de organização social."
+  },
+  {
+    area: "Sociologia • Formas de Organização Social",
+    q: "18. Por que a aula aponta que 'a organização social parece nos tolher'?",
+    options: [
+      "a) Porque estamos inseridos em múltiplas díades, grupos, organizações, comunidades e sociedades cujas normas, expectativas e regras impõem limites e exigências à conduta.",
+      "b) Porque as regras sociais nunca existem na vida cotidiana.",
+      "c) Porque o ser humano vive inteiramente fora de grupos e sociedades.",
+      "d) Porque a organização social impede qualquer tipo de convivência."
+    ],
+    answer: 0,
+    explanation: "Correta: A. A inserção em várias instâncias sociais traz normas e expectativas que podem ser sentidas como restrições, mas também estruturam a vida em comum."
+  },
+  {
+    area: "Sociologia • Formas de Organização Social",
+    q: "19. Segundo o material de apoio sobre 'Relações Sociais', como elas se caracterizam na vida em sociedade?",
+    options: [
+      "a) Como conjuntos dinâmicos de interações entre indivíduos e grupos em espaços como família, escola, trabalho e redes sociais, assumindo dimensões formais ou informais.",
+      "b) Como vínculos fixos, imutáveis e idênticos em todas as épocas e lugares.",
+      "c) Como fenômenos que ocorrem apenas fora da sociedade.",
+      "d) Como relações sem qualquer influência sobre a estrutura social."
+    ],
+    answer: 0,
+    explanation: "Correta: A. As relações sociais são dinâmicas, ocorrem em diversos espaços e variam conforme contextos e vínculos."
+  },
+  {
+    area: "Sociologia • Formas de Organização Social",
+    q: "20. No texto de apoio sobre 'Relações Sociais', como Max Weber distingue as relações comunitárias das associativas?",
+    options: [
+      "a) As comunitárias têm teor afetivo/sentimental; as associativas têm teor objetivo, baseadas na razão ou na união de interesses.",
+      "b) As comunitárias são sempre econômicas; as associativas são sempre religiosas.",
+      "c) As comunitárias ocorrem apenas na internet; as associativas apenas na família.",
+      "d) Weber não estabeleceu distinção entre elas."
+    ],
+    answer: 0,
+    explanation: "Correta: A. O material destaca o caráter afetivo/sentimental das relações comunitárias e objetivo/de interesses das associativas em Weber."
+  }
+];
+
+let answeredCount = 0;
+let correctCount = 0;
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  questions.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-item';
+    div.innerHTML = `
+      <div class="quiz-meta">${item.area}</div>
+      <div class="quiz-question">${item.q}</div>
+      <div class="options" id="opts-${idx}">
+        ${item.options.map((opt, oIdx) => `
+          <button class="option-btn" onclick="checkAnswer(${idx}, ${oIdx}, this)">${opt}</button>
+        `).join('')}
+      </div>
+      <div class="feedback" id="fb-${idx}">${item.explanation}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function checkAnswer(qIdx, selectedIdx, btn) {
+  const item = questions[qIdx];
+  const optsDiv = document.getElementById(`opts-${qIdx}`);
+  const buttons = optsDiv.querySelectorAll('.option-btn');
+  const fb = document.getElementById(`fb-${qIdx}`);
+
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if (i === item.answer) b.classList.add('correct');
+  });
+
+  if (selectedIdx === item.answer) {
+    correctCount++;
+  } else {
+    btn.classList.add('wrong');
+  }
+  answeredCount++;
+  fb.classList.add('show');
+  updateScore();
+}
+
+function updateScore() {
+  document.getElementById('score-text').textContent =
+    `${answeredCount} de ${questions.length} respondidas (${correctCount} acertos)`;
+}
+
+function resetQuiz() {
+  answeredCount = 0;
+  correctCount = 0;
+  updateScore();
+  renderQuiz();
+}
+
+function filterSection(target, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const filo = document.getElementById('sec-filo');
+  const socio = document.getElementById('sec-socio');
+  const sim = document.getElementById('sec-simulado');
+
+  if (target === 'all') {
+    filo.classList.remove('hidden');
+    socio.classList.remove('hidden');
+    sim.classList.remove('hidden');
+  } else if (target === 'filo') {
+    filo.classList.remove('hidden');
+    socio.classList.add('hidden');
+    sim.classList.add('hidden');
+  } else if (target === 'socio') {
+    filo.classList.add('hidden');
+    socio.classList.remove('hidden');
+    sim.classList.add('hidden');
+  } else if (target === 'simulado') {
+    filo.classList.add('hidden');
+    socio.classList.add('hidden');
+    sim.classList.remove('hidden');
+  }
+}
+
+renderQuiz();
+</script>
+</body>
+</html>

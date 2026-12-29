@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revisão 1º Bimestre – 2ª Série E.M. | Filosofia e Sociologia</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --filo-primary: #1e3a8a;
+    --filo-light: #eff6ff;
+    --filo-border: #bfdbfe;
+    --socio-primary: #065f46;
+    --socio-light: #ecfdf5;
+    --socio-border: #a7f3d0;
+    --accent: #d97706;
+    --accent-light: #fffbeb;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding-bottom: 60px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #065f46 100%);
+    color: #fff;
+    padding: 36px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  header h1 { font-size: 2rem; margin-bottom: 8px; letter-spacing: -0.5px; }
+  header p { font-size: 1.05rem; opacity: 0.9; }
+  .badge-bar {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: rgba(255,255,255,0.16);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  nav.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    background: #fff;
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: 2px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { background: #e2e8f0; }
+  .tab-btn.active[data-target="all"] { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .tab-btn.active[data-target="filo"] { background: var(--filo-primary); color: #fff; border-color: var(--filo-primary); }
+  .tab-btn.active[data-target="socio"] { background: var(--socio-primary); color: #fff; border-color: var(--socio-primary); }
+  .tab-btn.active[data-target="simulado"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .container {
+    max-width: 1020px;
+    margin: 28px auto;
+    padding: 0 20px;
+  }
+  .section-block { margin-bottom: 36px; }
+  .discipline-header {
+    padding: 16px 22px;
+    border-radius: 10px;
+    color: #fff;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .discipline-header.filo { background: var(--filo-primary); }
+  .discipline-header.socio { background: var(--socio-primary); }
+  .discipline-header.simulado { background: var(--accent); }
+  .discipline-header h2 { font-size: 1.45rem; }
+  .discipline-header span { font-size: 0.9rem; opacity: 0.9; font-weight: 500; }
+
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .card.filo-card { border-top: 5px solid var(--filo-primary); }
+  .card.socio-card { border-top: 5px solid var(--socio-primary); }
+  .card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+  .ref-tag {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+  }
+  .filo-tag { background: var(--filo-light); color: var(--filo-primary); border: 1px solid var(--filo-border); }
+  .socio-tag { background: var(--socio-light); color: var(--socio-primary); border: 1px solid var(--socio-border); }
+
+  h4 {
+    font-size: 1.08rem;
+    margin: 18px 0 8px 0;
+    color: #1e293b;
+    border-left: 4px solid #94a3b8;
+    padding-left: 10px;
+  }
+  .filo-card h4 { border-left-color: var(--filo-primary); color: var(--filo-primary); }
+  .socio-card h4 { border-left-color: var(--socio-primary); color: var(--socio-primary); }
+
+  ul, ol { margin-left: 22px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; }
+  p { margin-bottom: 12px; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 14px 0;
+  }
+  .mini-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .mini-box strong.title {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+  .callout {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 14px 0;
+    font-size: 0.95rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.93rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  th { background: #f1f5f9; font-weight: 700; }
+
+  /* Simulado Interativo */
+  .quiz-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .quiz-meta {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .quiz-question {
+    font-weight: 600;
+    font-size: 1.02rem;
+    margin-bottom: 12px;
+  }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option-btn {
+    text-align: left;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #f8fafc;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.15s;
+  }
+  .option-btn:hover:not(:disabled) { background: #e2e8f0; }
+  .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .option-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    display: none;
+  }
+  .feedback.show { display: block; background: #f1f5f9; border-left: 4px solid #475569; }
+  .score-box {
+    background: #0f172a;
+    color: #fff;
+    padding: 18px 24px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .reset-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Guia de Revisão – 1º Bimestre</h1>
+  <p>Filosofia e Sociologia • 2ª Série do Ensino Médio</p>
+  <div class="badge-bar">
+    <span class="badge">Prof. Felipe Ramos</span>
+    <span class="badge">Livro-Base Filosofia: Fundamentos de Filosofia (Cotrim)</span>
+    <span class="badge">Livro-Base Sociologia: Sociologia (Cristina Costa)</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-target="all" onclick="filterSection('all', this)">Tudo (Revisão Completa)</button>
+  <button class="tab-btn" data-target="filo" onclick="filterSection('filo', this)">Filosofia (Temas 1 e 2)</button>
+  <button class="tab-btn" data-target="socio" onclick="filterSection('socio', this)">Sociologia (Temas 1 e 2)</button>
+  <button class="tab-btn" data-target="simulado" onclick="filterSection('simulado', this)">Simulado Interativo (20 Questões)</button>
+</nav>
+
+<div class="container">
+
+  <!-- ==================== FILOSOFIA ==================== -->
+  <div id="sec-filo" class="section-block">
+    <div class="discipline-header filo">
+      <h2>FILOSOFIA – 1º Bimestre (2ª Série)</h2>
+      <span>Capítulos 14 e 15 • Fundamentos de Filosofia (Gilberto Cotrim)</span>
+    </div>
+
+    <!-- TEMA 1 FILOSOFIA: RACIONALISMO -->
+    <div class="card filo-card">
+      <h3>Tema 1: Nova Ciência e Racionalismo</h3>
+      <span class="ref-tag filo-tag">Referência: Cap. 14 (Nova Ciência e Racionalismo) + Slides, Vídeos & Mapas Mentais</span>
+
+      <h4>1. A Revolução Científica e o Grande Racionalismo Moderno</h4>
+      <p>Nos séculos XVI e XVII, a revolução astronômica (Copérnico, Kepler, Galileu) abalou a antiga física aristotélica e a autoridade escolástica, inaugurando o <strong>problema do método e da origem do conhecimento</strong> na Filosofia Moderna. Para o <strong>Racionalismo</strong> (corrente predominante na Europa continental), a <strong>razão humana</strong> (e não os sentidos, muitas vezes enganosos) é a fonte principal e o fundamento seguro do conhecimento verdadeiro, universal e necessário, inspirado no rigor dedutivo da matemática.</p>
+
+      <h4>2. René Descartes (1596–1650): Dúvida Metódica, Cogito e Dualismo</h4>
+      <ul>
+        <li><strong>O Método Cartesiano (<em>Discurso do Método</em>):</strong> Baseado no modelo matemático, estabelece quatro regras para conduzir bem a razão:
+          <ol>
+            <li><strong>Evidência:</strong> Jamais aceitar algo como verdadeiro sem que se apresente à mente de modo <em>claro e distinto</em>, livre de qualquer dúvida (suspensão do juízo).</li>
+            <li><strong>Análise:</strong> Dividir cada dificuldade em tantas partes quanto possível e necessário para melhor resolvê-la.</li>
+            <li><strong>Síntese:</strong> Ordenar os pensamentos dos objetos mais simples e fáceis de conhecer até os mais complexos.</li>
+            <li><strong>Enumeração (Revisão):</strong> Fazer revisões gerais para ter certeza de nada omitir.</li>
+          </ol>
+        </li>
+        <li><strong>Dúvida Metódica e Hiperbólica:</strong> Diferente da dúvida cética (que paralisa e nega a possibilidade da verdade), Descartes usa a dúvida como <em>método</em> provisório e radical — duvidando dos sentidos, da distinção entre sono e vigília e até das verdades matemáticas (hipótese do <em>Gênio Maligno</em>) — para encontrar uma verdade absolutamente indubitável.</li>
+        <li><strong>A Primeira Certeza — <em>Cogito, ergo sum</em> ("Penso, logo existo"):</strong> Ao duvidar de tudo, não posso duvidar de que estou pensando; logo, enquanto penso, necessariamente existo como substância pensante.</li>
+        <li><strong>Tipos de Ideias e Dualismo Psicofísico:</strong> Descartes distingue ideias <em>adventícias</em> (vindas de fora pelos sentidos), <em>factícias</em> (inventadas pela imaginação) e <strong><em>inatas</em></strong> (nascidas com a própria razão, como as ideias de Deus, infinito e perfeição). Na metafísica, estabelece o <strong>dualismo</strong> entre duas substâncias independentes: a <strong><em>res cogitans</em></strong> (substância pensante/alma, imaterial e livre) e a <strong><em>res extensa</em></strong> (substância extensa/corpo e matéria física, sujeita às leis mecânicas).</li>
+      </ul>
+
+      <h4>3. Outros Pensadores Racionalistas: Espinosa, Leibniz e Pascal</h4>
+      <div class="grid-2">
+        <div class="mini-box">
+          <strong class="title">Baruch Espinosa (1632–1677)</strong>
+          <ul>
+            <li><strong>Monismo e Panteísmo (<em>Deus sive Natura</em>):</strong> Rejeita o dualismo cartesiano; existe apenas uma única Substância infinita, eterna e necessária: <strong>Deus ou a Natureza</strong>, imanente a todas as coisas.</li>
+            <li><strong>Paralelismo Mente-Corpo:</strong> Pensamento e extensão são dois atributos da mesma substância; a ordem das ideias coincide com a ordem das coisas. A liberdade consiste em compreender racionalmente a necessidade da natureza.</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <strong class="title">Gottfried Leibniz (1646–1716) & Blaise Pascal (1623–1662)</strong>
+          <ul>
+            <li><strong>Leibniz (Monadologia):</strong> O universo é composto por infinitas unidades simples, indivisíveis e imateriais de força chamadas <strong>mônadas</strong> ("sem portas nem janelas"), sincronizadas por Deus por meio da <em>harmonia preestabelecida</em>.</li>
+            <li><strong>Pascal ("Contra a Corrente"):</strong> Físico e matemático (inventor da Pascalina), criticou o racionalismo excessivo ao destacar os limites da razão diante da fé e da existência humana: <em>"O coração tem razões que a própria razão desconhece"</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEMA 2 FILOSOFIA: EMPIRISMO -->
+    <div class="card filo-card">
+      <h3>Tema 2: O Empirismo Britânico</h3>
+      <span class="ref-tag filo-tag">Referência: Cap. 15 (Empirismo) + Slides, Quadro Comparativo & Textos Complementares</span>
+
+      <h4>1. Princípios do Empirismo e Francis Bacon</h4>
+      <p>Do grego <em>empeiria</em> (experiência), o <strong>Empirismo</strong> (desenvolvido sobretudo na Grã-Bretanha nos séculos XVII e XVIII) sustenta que <strong>todo conhecimento humano deriva da experiência sensível</strong>, rejeitando a doutrina racionalista das ideias inatas e privilegiando o <strong>método indutivo</strong> (partir de observações particulares para formular leis gerais).</p>
+      <ul>
+        <li><strong>Francis Bacon (1561–1626) e a Teoria dos Ídolos:</strong> Precursor do método experimental moderno ("Saber é poder"), defendeu que, antes de observar a natureza pela indução verdadeira, o cientista deve purificar a mente de quatro tipos de preconceitos ou falsas noções (<strong>Ídolos</strong>): <em>Ídolos da Tribo</em> (próprios da natureza humana), <em>Ídolos da Caverna</em> (preconceitos individuais de cada pessoa), <em>Ídolos do Foro/Mercado</em> (erros causados pela linguagem) e <em>Ídolos do Teatro</em> (dogmas de sistemas filosóficos antigos).</li>
+      </ul>
+
+      <h4>2. Os Grandes Empiristas: Hobbes, Locke, Berkeley e Hume</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Filósofo</th>
+            <th>Concepção Central</th>
+            <th>Conceitos-Chave</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Thomas Hobbes</strong><br>(1588–1679)</td>
+            <td>Materialismo e Mecanicismo Radical</td>
+            <td>Toda realidade reduz-se a <strong>corpos em movimento</strong>. O conhecimento origina-se do choque físico dos objetos externos sobre nossos órgãos sensoriais, gerando sensações e imagens na mente.</td>
+          </tr>
+          <tr>
+            <td><strong>John Locke</strong><br>(1632–1704)</td>
+            <td>Empirismo Crítico e <em>Tabula Rasa</em></td>
+            <td>A mente nasce como uma <strong>"folha em branco" (<em>tabula rasa</em>)</strong>, sem ideias inatas. Todas as ideias provêm da <strong>sensação</strong> (experiência externa) e da <strong>reflexão</strong> (experiência interna das operações da mente), combinando ideias simples em ideias complexas. Distingue <em>qualidades primárias</em> (objetivas: extensão, forma, movimento) e <em>secundárias</em> (subjetivas: cor, som, sabor).</td>
+          </tr>
+          <tr>
+            <td><strong>George Berkeley</strong><br>(1685–1753)</td>
+            <td>Imaterialismo / Idealismo Empírico</td>
+            <td>Nega a existência de uma substância material independente da mente que a percebe; as coisas existem enquanto são percebidas (<strong><em>Esse est percipi</em> — "Ser é ser percebido"</strong>), sendo Deus o Espírito infinito que tudo percebe continuamente.</td>
+          </tr>
+          <tr>
+            <td><strong>David Hume</strong><br>(1711–1776)</td>
+            <td>Empirismo Radical e Crítica à Causalidade</td>
+            <td>Divide as percepções em <strong>impressões</strong> (sensações e emoções vívidas e imediatas) e <strong>ideias</strong> (cópias enfraquecidas na memória/imaginação). Critica a noção metafísica de <strong>causalidade necessária</strong>: nunca observamos uma "força" de causa e efeito, apenas a conjunção constante entre eventos; é o <strong>hábito (costume)</strong> que gera em nós a <em>crença</em> de que o futuro repetirá o passado.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Síntese Comparativa (Racionalismo × Empirismo):</strong> Enquanto o <strong>Racionalismo</strong> (Descartes, Espinosa, Leibniz) afirma que a razão possui ideias inatas e alcança verdades universais pelo método dedutivo-matemático, o <strong>Empirismo</strong> (Bacon, Hobbes, Locke, Berkeley, Hume) sustenta que a mente é uma <em>tabula rasa</em> e que todo saber se origina na experiência sensível e no método indutivo-experimental.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SOCIOLOGIA ==================== -->
+  <div id="sec-socio" class="section-block">
+    <div class="discipline-header socio">
+      <h2>SOCIOLOGIA – 1º Bimestre (2ª Série)</h2>
+      <span>Capítulos 1 e 2 • Sociologia: Introdução à Ciência da Sociedade (Cristina Costa)</span>
+    </div>
+
+    <!-- TEMA 1 SOCIOLOGIA: RENASCIMENTO -->
+    <div class="card socio-card">
+      <h3>Tema 1: Sociologia Pré-Científica – O Renascimento</h3>
+      <span class="ref-tag socio-tag">Referência: Cap. 1 (O Renascimento) + Slides, Maquiavel & Textos Complementares</span>
+
+      <h4>1. Transformações Históricas e a Quebra da Velha Ordem Feudal</h4>
+      <p>Entre os séculos XIV e XVI, a Europa atravessou uma profunda transição histórica que preparou as bases para o surgimento futuro das ciências sociais:</p>
+      <ul>
+        <li><strong>Da Ordem Feudal à Nova Ordem Urbana e Comercial:</strong> O renascimento comercial e urbano, a ascensão da <strong>burguesia</strong>, a formação das monarquias nacionais centralizadas, a expansão marítima (colonização) e a quebra da unidade religiosa cristã (Reforma Protestante) desestruturaram a visão medieval de uma sociedade estática e ordenada pela vontade divina.</li>
+        <li><strong>Humanismo, Antropocentrismo e Espírito Especulativo/Experimental:</strong> O ser humano passa a ser visto como agente ativo de sua própria história, valorizando-se a razão, a observação empírica e a experimentação (<em>mentalidade pragmática e experimental</em>).</li>
+        <li><strong>Surgimento das Utopias Sociais (Thomas Morus, Tommaso Campanella, Francis Bacon):</strong> Diante das desigualdades e crises sociais da época, pensadores renascentistas imaginaram sociedades ideais (como a ilha de <em>Utopia</em>, de Thomas Morus), demonstrando que a organização social não é um destino natural imutável, mas uma construção humana passível de crítica e transformação.</li>
+      </ul>
+
+      <h4>2. Nicolau Maquiavel (1469–1527): Fundador da Ciência Política Moderna</h4>
+      <div class="grid-2">
+        <div class="mini-box">
+          <strong class="title">Visão Laica e Realista do Poder</strong>
+          <ul>
+            <li>Em <em>O Príncipe</em> (1513), Maquiavel rompe com os manuais morais e religiosos medievais ao estudar a política a partir da <strong>"verdade efetiva das coisas"</strong> (como os homens realmente agem, e não como deveriam agir).</li>
+            <li>Desenvolve uma <strong>visão laica e humanista</strong>: os fenômenos políticos e sociais possuem causas e explicações puramente humanas, podendo ser analisados racionalmente por meio da história.</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <strong class="title">Conceitos Centrais: <em>Virtù</em>, <em>Fortuna</em> e Estado</strong>
+          <ul>
+            <li><strong>Autonomia da Política:</strong> A moral política (razão de Estado: conquistar e conservar o poder e a estabilidade coletiva) não se confunde com a moral privada cristã.</li>
+            <li><strong><em>Virtù</em> e <em>Fortuna</em>:</strong> A <em>fortuna</em> representa o acaso, a sorte e as circunstâncias históricas; a <em>virtù</em> é a capacidade estratégica, coragem e flexibilidade do governante para dominar os acontecimentos e manter instituições estáveis.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEMA 2 SOCIOLOGIA: A ILUSTRAÇÃO E A SOCIEDADE CONTRATUAL -->
+    <div class="card socio-card">
+      <h3>Tema 2: Sociologia Pré-Científica – A Ilustração (Iluminismo) e a Sociedade Contratual</h3>
+      <span class="ref-tag socio-tag">Referência: Cap. 2 (A Ilustração e a Sociedade Contratual) + Slides, Vídeos & Textos Complementares</span>
+
+      <h4>1. O Pensamento Burguês Iluminista, Cientificismo e Sociedade Inteligível</h4>
+      <p>Nos séculos XVII e XVIII, o <strong>Iluminismo (Ilustração)</strong> consolidou uma nova etapa intelectual vinculada aos interesses emancipatórios da burguesia contra o Antigo Regime absolutista e mercantilista:</p>
+      <ul>
+        <li><strong>Cientificismo e Sociedade Inteligível:</strong> Inspirados pelo sucesso da física newtoniana, os iluministas passaram a acreditar que a sociedade não é um mistério sagrado, mas uma realidade <strong>inteligível</strong>, regida por leis naturais e racionais passíveis de serem descobertas pela ciência e transformadas pela <strong>razão prática</strong>.</li>
+        <li><strong>Ordem Natural e Autorregulação:</strong> A filosofia social dos séculos XVII e XVIII defendia que a sociedade e a economia possuem mecanismos próprios de autorregulação quando os indivíduos agem livremente, sem a intervenção arbitrária e excessiva do Estado absolutista.</li>
+      </ul>
+
+      <h4>2. Os Teóricos do Contrato Social (Hobbes, Locke e Rousseau)</h4>
+      <p>Os contratualistas buscaram explicar racionalmente a origem e a legitimidade do poder político sem recorrer ao "direito divino dos reis", imaginando a passagem hipotética do <strong>Estado de Natureza</strong> para o <strong>Estado Civil (Sociedade Política)</strong> por meio de um <strong>Contrato Social</strong>:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Pensador</th>
+            <th>Estado de Natureza</th>
+            <th>Contrato Social e Forma de Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Thomas Hobbes</strong><br>(<em>Leviatã</em>)</td>
+            <td>Marcado pelo egoísmo e insegurança: <em>"guerra de todos contra todos"</em> (<em>"o homem é o lobo do homem"</em>).</td>
+            <td>Para preservar a vida e garantir a paz, os indivíduos transferem seus direitos a um soberano absoluto (<strong>Estado Absolutista / Leviatã</strong>).</td>
+          </tr>
+          <tr>
+            <td><strong>John Locke</strong><br>(<em>Segundo Tratado sobre o Governo</em>)</td>
+            <td>Relativamente pacífico; os indivíduos já possuem <strong>direitos naturais</strong> (vida, liberdade e propriedade privada), mas falta um juiz imparcial.</td>
+            <td>O contrato cria um <strong>Estado Liberal limitado</strong> (divisão de poderes) cuja função é proteger os direitos naturais; se o governo se tornar tirânico, o povo tem <strong>direito de resistência/rebelião</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Jean-Jacques Rousseau</strong><br>(<em>Do Contrato Social</em>)</td>
+            <td>O ser humano é originalmente livre, igual e bom (mito do <strong>"bom selvagem"</strong>); o surgimento da propriedade privada gerou desigualdade e corrupção social.</td>
+            <td>O contrato legítimo funda uma democracia baseada na <strong>soberania popular</strong> e na <strong>Vontade Geral</strong> (interesse comum acima dos interesses particulares).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>3. Liberalismo Político e Liberalismo Econômico (Adam Smith)</h4>
+      <ul>
+        <li><strong>Liberalismo Político:</strong> Defesa das liberdades individuais (expressão, crença, locomoção), da igualdade jurídica perante a lei, do constitucionalismo, da divisão dos poderes (Montesquieu) e da limitação do poder estatal.</li>
+        <li><strong>Liberalismo Econômico e Adam Smith (<em>A Riqueza das Nações</em>, 1776):</strong> Crítico do mercantilismo e do intervencionismo estatal, Smith afirmou que o <strong>trabalho produtivo</strong> (potencializado pela divisão do trabalho) é a verdadeira fonte da riqueza das nações. Segundo ele, quando os agentes econômicos buscam livremente seus interesses individuais em um mercado concorrencial (<em>laissez-faire</em>), uma <strong>"mão invisível"</strong> do mercado promove naturalmente a eficiência econômica e o bem-estar coletivo.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== SIMULADO INTERATIVO ==================== -->
+  <div id="sec-simulado" class="section-block">
+    <div class="discipline-header simulado">
+      <h2>SIMULADO INTERATIVO DE REVISÃO</h2>
+      <span>20 Questões (10 de Filosofia + 10 de Sociologia) • Gabarito Comentado</span>
+    </div>
+
+    <div class="score-box">
+      <div>
+        <strong>Desempenho:</strong> <span id="score-text">0 de 20 respondidas (0 acertos)</span>
+      </div>
+      <button class="reset-btn" onclick="resetQuiz()">Reiniciar Simulado</button>
+    </div>
+
+    <div id="quiz-container"></div>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  // ================= FILOSOFIA (10 QUESTÕES) =================
+  {
+    area: "Filosofia • Tema 1 (Racionalismo)",
+    q: "1. Qual é a tese epistemológica central do Racionalismo moderno desenvolvido na Europa continental nos séculos XVII e XVIII?",
+    options: [
+      "a) Todo conhecimento humano origina-se exclusivamente das impressões sensoriais captadas pelos cinco sentidos.",
+      "b) A razão humana é a fonte principal e o fundamento seguro do conhecimento verdadeiro, universal e necessário, inspirado no rigor dedutivo da matemática.",
+      "c) É impossível alcançar qualquer verdade científica, devendo-se abandonar a filosofia.",
+      "d) O conhecimento válido depende apenas da obediência cega à tradição medieval sem uso da razão."
+    ],
+    answer: 1,
+    explanation: "Correta: B. Para os racionalistas (Descartes, Espinosa, Leibniz), os sentidos podem nos enganar, cabendo à razão (e às ideias inatas ou princípios racionais) fundamentar a ciência."
+  },
+  {
+    area: "Filosofia • Tema 1 (Racionalismo)",
+    q: "2. Em 'O Discurso do Método', René Descartes utiliza a dúvida metódica e hiperbólica com qual objetivo filosófico?",
+    options: [
+      "a) Provar que os céticos têm razão e que nenhuma certeza existe.",
+      "b) Eliminar provisoriamente toda opinião incerta para encontrar uma primeira verdade absolutamente indubitável ('Penso, logo existo') sobre a qual reconstruir o conhecimento.",
+      "c) Defender que os sonhos são mais reais do que o pensamento racional.",
+      "d) Substituir a matemática pela astrologia renascentista."
+    ],
+    answer: 1,
+    explanation: "Correta: B. A dúvida cartesiana é metódica (um instrumento para alcançar a certeza), levando à intuição indubitável do Cogito ('Penso, logo existo')."
+  },
+  {
+    area: "Filosofia • Tema 1 (Racionalismo)",
+    q: "3. Na metafísica de René Descartes, o dualismo psicofísico divide a realidade criada em duas substâncias distintas:",
+    options: [
+      "a) Mônada e matéria",
+      "b) Res cogitans (substância pensante/mente imaterial) e res extensa (substância extensa/corpo e matéria sujeita às leis mecânicas)",
+      "c) Impressão e hábito",
+      "d) Virtù e fortuna"
+    ],
+    answer: 1,
+    explanation: "Correta: B. Descartes concebe o corpo humano como uma máquina extensa (res extensa) distinta da mente ou alma pensante (res cogitans)."
+  },
+  {
+    area: "Filosofia • Tema 1 (Racionalismo)",
+    q: "4. Diferentemente do dualismo cartesiano, o filósofo racionalista Baruch Espinosa defendeu uma concepção monista e panteísta expressa na fórmula 'Deus sive Natura' ('Deus ou a Natureza'), segundo a qual:",
+    options: [
+      "a) Deus é um criador externo que permanece completamente separado do universo físico.",
+      "b) Existe apenas uma única Substância infinita (Deus/Natureza) imanente a tudo o que existe, sendo pensamento e extensão dois de seus atributos.",
+      "c) A natureza é irracional e governada apenas pelo acaso sem leis.",
+      "d) O corpo humano é maligno e deve ser desprezado pela mente."
+    ],
+    answer: 1,
+    explanation: "Correta: B. Para Espinosa, Deus não está fora do mundo, mas se identifica com a própria ordem racional e necessária da Natureza."
+  },
+  {
+    area: "Filosofia • Tema 1 (Racionalismo)",
+    q: "5. Na filosofia de Gottfried Leibniz, como são denominadas as unidades simples, indivisíveis e imateriais de força que constituem o universo e funcionam em sincronia graças à 'harmonia preestabelecida' por Deus?",
+    options: [
+      "a) Ídolos da Caverna",
+      "b) Mônadas",
+      "c) Tábulas rasas",
+      "d) Leviatãs"
+    ],
+    answer: 1,
+    explanation: "Correta: B. Na Monadologia, Leibniz afirma que as mônadas são substâncias simples ('sem portas nem janelas') harmonizadas entre si desde a criação divina."
+  },
+  {
+    area: "Filosofia • Tema 2 (Empirismo)",
+    q: "6. Para o Empirismo britânico, qual é a origem fundamental de todas as ideias presentes na mente humana?",
+    options: [
+      "a) Ideias inatas gravadas na alma antes do nascimento.",
+      "b) A experiência sensível (observação externa dos objetos e percepção interna das operações mentais).",
+      "c) A dedução puramente geométrica sem contato com o mundo físico.",
+      "d) A revelação mística obtida durante o sono."
+    ],
+    answer: 1,
+    explanation: "Correta: B. O empirismo (do grego empeiria, experiência) sustenta que nada está no intelecto que não tenha passado antes pelos sentidos."
+  },
+  {
+    area: "Filosofia • Tema 2 (Empirismo)",
+    q: "7. Na obra 'Novum Organum', Francis Bacon criticou os preconceitos e falsas noções que bloqueiam a mente humana na investigação científica, classificando-os em quatro tipos de:",
+    options: [
+      "a) Imperativos categóricos",
+      "b) Ídolos (da Tribo, da Caverna, do Foro e do Teatro)",
+      "c) Mônadas espirituais",
+      "d) Contratos sociais"
+    ],
+    answer: 1,
+    explanation: "Correta: B. Bacon propôs superar os quatro ídolos para aplicar corretamente o método indutivo-experimental à natureza."
+  },
+  {
+    area: "Filosofia • Tema 2 (Empirismo)",
+    q: "8. Ao afirmar que a mente humana ao nascer é como uma 'tabula rasa' (uma folha em branco sem caracteres inscritos), John Locke pretende demonstrar que:",
+    options: [
+      "a) Não existem ideias inatas; todo conhecimento é adquirido gradualmente por meio da sensação e da reflexão.",
+      "b) Os seres humanos já nascem sabendo todas as leis da matemática e da moral.",
+      "c) A experiência sensorial nunca produz ideias válidas.",
+      "d) Apenas os reis possuem ideias verdadeiras."
+    ],
+    answer: 0,
+    explanation: "Correta: A. A metáfora da tabula rasa sintetiza a crítica de Locke ao inatismo racionalista de Descartes."
+  },
+  {
+    area: "Filosofia • Tema 2 (Empirismo)",
+    q: "9. Qual famosa fórmula sintetiza o imaterialismo empirista do filósofo irlandês George Berkeley?",
+    options: [
+      "a) 'Penso, logo existo' (Cogito, ergo sum).",
+      "b) 'Ser é ser percebido' (Esse est percipi).",
+      "c) 'O homem é o lobo do homem'.",
+      "d) 'Saber é poder'."
+    ],
+    answer: 1,
+    explanation: "Correta: B. Para Berkeley, não existe matéria abstrata fora da percepção: as coisas sensíveis existem na medida em que são percebidas por uma mente (finita ou infinita/Deus)."
+  },
+  {
+    area: "Filosofia • Tema 2 (Empirismo)",
+    q: "10. Ao analisar criticamente a noção de 'causalidade' na ciência, o empirista escocês David Hume concluiu que a nossa certeza de que um fenômeno causa outro não decorre de uma necessidade lógica observável, mas sim:",
+    options: [
+      "a) De uma ideia inata matemática.",
+      "b) Do hábito (costume) psicológico gerado pela observação repetida de eventos que ocorrem em conjunção constante.",
+      "c) Da harmonia preestabelecida das mônadas.",
+      "d) De uma lei escrita pelo Estado."
+    ],
+    answer: 1,
+    explanation: "Correta: B. Hume mostra que a experiência apenas nos mostra sucessão constante entre fenômenos; o hábito cria a crença na conexão necessária de causa e efeito."
+  },
+
+  // ================= SOCIOLOGIA (10 QUESTÕES) =================
+  {
+    area: "Sociologia • Tema 1 (Renascimento)",
+    q: "11. Quais transformações históricas marcaram o Renascimento europeu (séculos XIV–XVI) e contribuíram para o surgimento de um novo pensamento social pré-científico?",
+    options: [
+      "a) O retorno ao feudalismo agrário isolado e o fim do comércio marítimo.",
+      "b) O crescimento do comércio e das cidades, a ascensão da burguesia, a formação dos Estados nacionais, a quebra da unidade religiosa e a mentalidade experimental e humanista.",
+      "c) A proibição total das artes, da imprensa e das navegações.",
+      "d) A consolidação do socialismo industrial nas fábricas inglesas."
+    ],
+    answer: 1,
+    explanation: "Correta: B. A transição feudal-capitalista, o humanismo antropocêntrico e o espírito experimental abalaram a visão teocêntrica medieval."
+  },
+  {
+    area: "Sociologia • Tema 1 (Renascimento)",
+    q: "12. O surgimento das 'Utopias' no Renascimento (como a obra homônima de Thomas Morus) foi sociologicamente relevante porque:",
+    options: [
+      "a) Provou que a sociedade feudal era perfeita e imutável.",
+      "b) Demonstrou que a organização social é uma criação humana histórica, abrindo espaço para a crítica às injustiças existentes e para o projeto de novas ordens sociais.",
+      "c) Defendeu o retorno à escravidão antiga.",
+      "d) Negou qualquer possibilidade de reflexão racional sobre a sociedade."
+    ],
+    answer: 1,
+    explanation: "Correta: B. Ao imaginar sociedades alternativas mais justas, o pensamento utópico rompeu com a ideia fatalista de que a ordem social vigente era natural e eterna."
+  },
+  {
+    area: "Sociologia • Tema 1 (Renascimento)",
+    q: "13. Por que Nicolau Maquiavel é considerado o fundador da Ciência Política moderna no contexto do Renascimento?",
+    options: [
+      "a) Porque subordinou totalmente a política aos dogmas teológicos medievais.",
+      "b) Porque desenvolveu uma análise laica, histórica e realista do poder ('verdade efetiva das coisas'), separando a política da moral religiosa tradicional.",
+      "c) Porque defendia que os governantes devem agir apenas segundo idealizações utópicas sem observar a realidade.",
+      "d) Porque pregava o fim imediato de qualquer Estado ou lei."
+    ],
+    answer: 1,
+    explanation: "Correta: B. Maquiavel fundou a autonomia da análise política ao estudar as relações reais de poder e a dinâmica das instituições humanas."
+  },
+  {
+    area: "Sociologia • Tema 1 (Renascimento)",
+    q: "14. Na teoria política de Maquiavel, a estabilidade e o sucesso de um governante dependem da relação entre 'virtù' e 'fortuna', que significam respectivamente:",
+    options: [
+      "a) Riqueza financeira herdada e sorte nos jogos de azar.",
+      "b) Habilidade estratégica, energia e capacidade política do governante (virtù) diante das circunstâncias históricas imprevisíveis e do acaso (fortuna).",
+      "c) Obediência religiosa e caridade cristã.",
+      "d) Voto secreto e divisão de poderes."
+    ],
+    answer: 1,
+    explanation: "Correta: B. Para Maquiavel, o líder dotado de virtù sabe ler o momento histórico e moldar ou aproveitar as ocasiões trazidas pela fortuna."
+  },
+  {
+    area: "Sociologia • Tema 2 (Ilustração e Sociedade Contratual)",
+    q: "15. No pensamento sociológico pré-científico do Iluminismo (século XVIII), a noção de 'sociedade inteligível' e o 'cientificismo' expressavam a convicção de que:",
+    options: [
+      "a) A vida social é governada por milagres incompreensíveis à razão humana.",
+      "b) A sociedade possui leis e regularidades racionais que podem ser compreendidas pela ciência e aperfeiçoadas pela razão prática.",
+      "c) Somente a nobreza feudal tem capacidade de pensar racionalmente.",
+      "d) A economia deve ser totalmente controlada pelo clero."
+    ],
+    answer: 1,
+    explanation: "Correta: B. Inspirados pelas ciências da natureza, os iluministas passaram a encarar a sociedade como objeto passível de explicação racional."
+  },
+  {
+    area: "Sociologia • Tema 2 (Ilustração e Sociedade Contratual)",
+    q: "16. Para Thomas Hobbes, a necessidade do Contrato Social e da criação de um Estado absolutista (o 'Leviatã') justifica-se porque, no Estado de Natureza:",
+    options: [
+      "a) Os seres humanos vivem em perfeita harmonia e abundância sem conflitos.",
+      "b) Predomina a insegurança e a 'guerra de todos contra todos' ('o homem é o lobo do homem'), tornando indispensável um poder soberano forte para garantir a paz.",
+      "c) A propriedade privada já é protegida por tribunais democráticos.",
+      "d) A 'mão invisível' do mercado resolve todos os crimes."
+    ],
+    answer: 1,
+    explanation: "Correta: B. Em Hobbes, o pacto social é um pacto de submissão em troca de segurança e preservação da vida."
+  },
+  {
+    area: "Sociologia • Tema 2 (Ilustração e Sociedade Contratual)",
+    q: "17. Diferentemente de Hobbes, o filósofo inglês John Locke (pai do liberalismo político) defendia que o Contrato Social origina um Estado limitado porque:",
+    options: [
+      "a) Os indivíduos já possuem direitos naturais (vida, liberdade e propriedade) anteriores ao Estado, cabendo ao governo apenas protegê-los sob pena de legítima resistência popular.",
+      "b) O rei deve ter poder absoluto e irrestrito sobre os bens dos cidadãos.",
+      "c) Não existe nenhum direito à propriedade privada na sociedade civil.",
+      "d) O Estado deve controlar toda a produção agrícola e industrial."
+    ],
+    answer: 0,
+    explanation: "Correta: A. Para Locke, o poder político é um mandato fiduciário limitado pela defesa dos direitos naturais dos cidadãos."
+  },
+  {
+    area: "Sociologia • Tema 2 (Ilustração e Sociedade Contratual)",
+    q: "18. Na filosofia social de Jean-Jacques Rousseau, o conceito de 'bom selvagem' e a crítica ao progresso desigual apontam que:",
+    options: [
+      "a) O ser humano nasce naturalmente perverso e egoísta.",
+      "b) O ser humano é originalmente livre e bom na natureza, mas o surgimento da propriedade privada e das desigualdades sociais o corrompeu, exigindo um contrato baseado na Vontade Geral.",
+      "c) A monarquia absolutista é a única forma justa de governo.",
+      "d) A desigualdade econômica é sempre benéfica e natural."
+    ],
+    answer: 1,
+    explanation: "Correta: B. Rousseau critica a desigualdade criada pela propriedade privada e propõe a soberania popular guiada pela Vontade Geral."
+  },
+  {
+    area: "Sociologia • Tema 2 (Ilustração e Sociedade Contratual)",
+    q: "19. Em 'A Riqueza das Nações' (1776), o economista e filósofo escocês Adam Smith formulou a metáfora da 'mão invisível' para explicar que:",
+    options: [
+      "a) O Estado deve tabelar todos os preços e proibir o comércio privado.",
+      "b) Em um mercado livre e concorrencial, a busca individual pelo próprio interesse acaba promovendo, de modo não intencional, a autorregulação econômica e o benefício coletivo.",
+      "c) O ouro acumulado nos cofres do rei é a única fonte de riqueza.",
+      "d) Os trabalhadores devem produzir tudo artesanalmente sem divisão de tarefas."
+    ],
+    answer: 1,
+    explanation: "Correta: B. Adam Smith fundamentou o liberalismo econômico defendendo a livre iniciativa, a divisão do trabalho e a autorregulação do mercado."
+  },
+  {
+    area: "Sociologia • Tema 2 (Ilustração e Sociedade Contratual)",
+    q: "20. Em conjunto, o Renascimento e o Iluminismo são estudados como etapas da 'Sociologia Pré-Científica' porque:",
+    options: [
+      "a) Já utilizavam pesquisas estatísticas modernas e métodos sociológicos institucionalizados nas universidades.",
+      "b) Desacralizaram a visão de mundo, afirmaram a autonomia da razão humana e formularam teorias sobre o Estado, o contrato social e a economia que prepararam o terreno para o surgimento da Sociologia no século XIX.",
+      "c) Rejeitaram qualquer estudo sobre a política e a economia.",
+      "d) Defenderam o retorno à organização tribal pré-histórica."
+    ],
+    answer: 1,
+    explanation: "Correta: B. Antes de Comte, Marx, Durkheim e Weber fundarem a Sociologia científica no século XIX, o Renascimento e a Ilustração lançaram as bases racionais e laicas da reflexão sobre a sociedade."
+  }
+];
+
+let answeredCount = 0;
+let correctCount = 0;
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  questions.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-item';
+    div.innerHTML = `
+      <div class="quiz-meta">${item.area}</div>
+      <div class="quiz-question">${item.q}</div>
+      <div class="options" id="opts-${idx}">
+        ${item.options.map((opt, oIdx) => `
+          <button class="option-btn" onclick="checkAnswer(${idx}, ${oIdx}, this)">${opt}</button>
+        `).join('')}
+      </div>
+      <div class="feedback" id="fb-${idx}">${item.explanation}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function checkAnswer(qIdx, selectedIdx, btn) {
+  const item = questions[qIdx];
+  const optsDiv = document.getElementById(`opts-${qIdx}`);
+  const buttons = optsDiv.querySelectorAll('.option-btn');
+  const fb = document.getElementById(`fb-${qIdx}`);
+
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if (i === item.answer) b.classList.add('correct');
+  });
+
+  if (selectedIdx === item.answer) {
+    correctCount++;
+  } else {
+    btn.classList.add('wrong');
+  }
+  answeredCount++;
+  fb.classList.add('show');
+  updateScore();
+}
+
+function updateScore() {
+  document.getElementById('score-text').textContent =
+    `${answeredCount} de ${questions.length} respondidas (${correctCount} acertos)`;
+}
+
+function resetQuiz() {
+  answeredCount = 0;
+  correctCount = 0;
+  updateScore();
+  renderQuiz();
+}
+
+function filterSection(target, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const filo = document.getElementById('sec-filo');
+  const socio = document.getElementById('sec-socio');
+  const sim = document.getElementById('sec-simulado');
+
+  if (target === 'all') {
+    filo.classList.remove('hidden');
+    socio.classList.remove('hidden');
+    sim.classList.remove('hidden');
+  } else if (target === 'filo') {
+    filo.classList.remove('hidden');
+    socio.classList.add('hidden');
+    sim.classList.add('hidden');
+  } else if (target === 'socio') {
+    filo.classList.add('hidden');
+    socio.classList.remove('hidden');
+    sim.classList.add('hidden');
+  } else if (target === 'simulado') {
+    filo.classList.add('hidden');
+    socio.classList.add('hidden');
+    sim.classList.remove('hidden');
+  }
+}
+
+renderQuiz();
+</script>
+</body>
+</html>

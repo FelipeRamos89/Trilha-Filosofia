@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revisão 4º Bimestre – 1ª Série E.M. | Filosofia e Sociologia</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --filo-primary: #1e3a8a;
+    --filo-light: #eff6ff;
+    --filo-border: #bfdbfe;
+    --socio-primary: #065f46;
+    --socio-light: #ecfdf5;
+    --socio-border: #a7f3d0;
+    --accent: #d97706;
+    --accent-light: #fffbeb;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding-bottom: 60px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #065f46 100%);
+    color: #fff;
+    padding: 36px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  header h1 { font-size: 2rem; margin-bottom: 8px; letter-spacing: -0.5px; }
+  header p { font-size: 1.05rem; opacity: 0.9; }
+  .badge-bar {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: rgba(255,255,255,0.16);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  nav.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    background: #fff;
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: 2px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { background: #e2e8f0; }
+  .tab-btn.active[data-target="all"] { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .tab-btn.active[data-target="filo"] { background: var(--filo-primary); color: #fff; border-color: var(--filo-primary); }
+  .tab-btn.active[data-target="socio"] { background: var(--socio-primary); color: #fff; border-color: var(--socio-primary); }
+  .tab-btn.active[data-target="simulado"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .container {
+    max-width: 1020px;
+    margin: 28px auto;
+    padding: 0 20px;
+  }
+  .section-block { margin-bottom: 36px; }
+  .discipline-header {
+    padding: 16px 22px;
+    border-radius: 10px;
+    color: #fff;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .discipline-header.filo { background: var(--filo-primary); }
+  .discipline-header.socio { background: var(--socio-primary); }
+  .discipline-header.simulado { background: var(--accent); }
+  .discipline-header h2 { font-size: 1.45rem; }
+  .discipline-header span { font-size: 0.9rem; opacity: 0.9; font-weight: 500; }
+
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .card.filo-card { border-top: 5px solid var(--filo-primary); }
+  .card.socio-card { border-top: 5px solid var(--socio-primary); }
+  .card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+  .ref-tag {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+  }
+  .filo-tag { background: var(--filo-light); color: var(--filo-primary); border: 1px solid var(--filo-border); }
+  .socio-tag { background: var(--socio-light); color: var(--socio-primary); border: 1px solid var(--socio-border); }
+
+  h4 {
+    font-size: 1.08rem;
+    margin: 18px 0 8px 0;
+    color: #1e293b;
+    border-left: 4px solid #94a3b8;
+    padding-left: 10px;
+  }
+  .filo-card h4 { border-left-color: var(--filo-primary); color: var(--filo-primary); }
+  .socio-card h4 { border-left-color: var(--socio-primary); color: var(--socio-primary); }
+
+  ul, ol { margin-left: 22px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; }
+  p { margin-bottom: 12px; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 14px 0;
+  }
+  .mini-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .mini-box strong.title {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+  .callout {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 14px 0;
+    font-size: 0.95rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.93rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  th { background: #f1f5f9; font-weight: 700; }
+
+  /* Simulado Interativo */
+  .quiz-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .quiz-meta {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .quiz-question {
+    font-weight: 600;
+    font-size: 1.02rem;
+    margin-bottom: 12px;
+  }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option-btn {
+    text-align: left;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #f8fafc;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.15s;
+  }
+  .option-btn:hover:not(:disabled) { background: #e2e8f0; }
+  .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .option-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    display: none;
+  }
+  .feedback.show { display: block; background: #f1f5f9; border-left: 4px solid #475569; }
+  .score-box {
+    background: #0f172a;
+    color: #fff;
+    padding: 18px 24px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .reset-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Guia de Revisão – 4º Bimestre</h1>
+  <p>Filosofia e Sociologia • 1ª Série do Ensino Médio</p>
+  <div class="badge-bar">
+    <span class="badge">Prof. Felipe Ramos</span>
+    <span class="badge">Renascimento: Religião, Política, Ciência e Arte</span>
+    <span class="badge">Cultura como Perspectiva, Subcultura e Contracultura</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-target="all" onclick="filterSection('all', this)">Tudo (Revisão Completa)</button>
+  <button class="tab-btn" data-target="filo" onclick="filterSection('filo', this)">Filosofia (Renascimento)</button>
+  <button class="tab-btn" data-target="socio" onclick="filterSection('socio', this)">Sociologia (Cultura, Subcultura e Contracultura)</button>
+  <button class="tab-btn" data-target="simulado" onclick="filterSection('simulado', this)">Simulado Interativo (20 Questões)</button>
+</nav>
+
+<div class="container">
+
+  <!-- ==================== FILOSOFIA ==================== -->
+  <div id="sec-filo" class="section-block">
+    <div class="discipline-header filo">
+      <h2>FILOSOFIA – 4º Bimestre (1ª Série)</h2>
+      <span>Capítulo 14: Nova Ciência • Renascimento: Religião, Política, Ciência e Arte</span>
+    </div>
+
+    <!-- INTEGRADA 1 FILOSOFIA: RELIGIÃO E POLÍTICA -->
+    <div class="card filo-card">
+      <h3>Integrada 1: Renascimento — Humanismo, Filosofia Renascentista, Reforma Protestante e Política</h3>
+      <span class="ref-tag filo-tag">Referência: Renascimento Religião e Política 1S 4Bim.pptx (Cap. 14) + Textos & Mapa Mental</span>
+
+      <h4>1. Contexto de Transição, Humanismo, Antropocentrismo e Filosofia Renascentista</h4>
+      <p>Entre os séculos XIV e XVII (com impulso inicial no norte da Itália, como Florença), o Renascimento marca a transição da Idade Média para a Idade Moderna, articulada ao crescimento comercial e urbano, ao surgimento da burguesia e dos bancos, à centralização dos Estados nacionais, à expansão marítima, à invenção da imprensa e ao resgate da Antiguidade clássica.</p>
+      <ul>
+        <li><strong>Humanismo e <em>studia humanitatis</em>:</strong> Valorização das humanidades, da cultura clássica greco-romana, da dignidade e do potencial humano (com figuras como Francesco Petrarca, Dante Alighieri e Giovanni Boccaccio).</li>
+        <li><strong>Filosofia renascentista:</strong> Busca das tradições filosóficas da Antiguidade (neoplatonismo, aristotelismo renascentista, neoepicurismo, ceticismo e correntes herméticas) e ruptura crítica frente aos esquemas puramente medievais/escolásticos, abrangendo também os eixos de religião (Reforma Protestante), política (realismo político e republicanismo), ciência (Nova Ciência) e artes.</li>
+      </ul>
+
+      <h4>2. Reforma Protestante e Desdobramentos Políticos</h4>
+      <div class="grid-2">
+        <div class="mini-box">
+          <strong class="title">Reforma Protestante (Século XVI)</strong>
+          <ul>
+            <li>Quebra da unidade religiosa católica na Europa a partir de críticas às práticas eclesiásticas (como a venda de indulgências e a simonia) e ao formalismo escolástico (com reflexões humanistas de Erasmo de Roterdã sobre uma fé vivencial e o retorno à Bíblia).</li>
+            <li><strong>Martinho Lutero</strong> (1517): <em>sola scriptura</em> (Escritura como regra de fé e livre exame), <em>sola fide</em> ("justificação pela fé"), questionamento da primazia papal e redução aos sacramentos de batismo e eucaristia; seguem-se vertentes como o <strong>calvinismo</strong> (governo presbiteriano/conselho local e ênfase na soberania divina) e o <strong>anglicanismo</strong> (governo episcopal).</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <strong class="title">Política e Poder Secular</strong>
+          <ul>
+            <li>A fragmentação da unidade religiosa e a centralização monárquica nos Estados nacionais reconfiguram as relações entre poder secular e poder eclesiástico.</li>
+            <li>O roteiro aponta os eixos do <strong>realismo político</strong> e do <strong>republicanismo</strong> no horizonte renascentista e moderno.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTEGRADA 2 FILOSOFIA: CIÊNCIA E ARTE -->
+    <div class="card filo-card">
+      <h3>Integrada 2: Renascimento — Revolução Científica, Método e Arte</h3>
+      <span class="ref-tag filo-tag">Referência: Renascimento Ciência e Arte 1S 4Bim.pptx (Cap. 14) + Matematização da Natureza, Homem Vitruviano & Artes</span>
+
+      <h4>1. Revolução Científica, Matematização da Natureza e Método</h4>
+      <p>A Revolução Científica dos séculos XVI–XVIII transforma a compreensão do cosmo e do método de investigação, deslocando-se do geocentrismo e do aristotelismo tradicional para modelos matemáticos e experimentais.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Marco / Pensador</th>
+            <th>Contribuição Central</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Copérnico, Galileu e Newton</strong></td>
+            <td><strong>Copérnico</strong> propõe o heliocentrismo em <em>De revolutionibus</em> (1543); <strong>Galileu</strong> alia observação/experimentação e <strong>matematização da natureza</strong>; <strong>Newton</strong> consolida a mecânica clássica em <em>Principia</em> (1687), compreendendo o universo como uma grande máquina regulada por leis.</td>
+          </tr>
+          <tr>
+            <td><strong>Características da Ciência Moderna e Método</strong></td>
+            <td>Ciência de perfil <strong>quantitativo</strong>, <strong>metódico</strong> e <strong>prático/experimental</strong> (com ênfase indutiva e suporte filosófico de pensadores como <strong>Francis Bacon</strong> e <strong>René Descartes</strong>), avançando do humanismo ao naturalismo nos séculos XVII e XVIII.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>2. Arte Renascentista: Proporção, Perspectiva e Linguagens Artísticas</h4>
+      <ul>
+        <li><strong>Estética e proporção:</strong> Inspiração na Antiguidade clássica, uso da <strong>perspectiva</strong> e estudos anatômicos e geométricos — como no <em>Homem Vitruviano</em> de <strong>Leonardo da Vinci</strong> (1490), que articula proporções humanas e figuras geométricas (círculo e quadrado) ao ideal antropocêntrico.</li>
+        <li><strong>Artistas e linguagens:</strong> Exploração de <strong>literatura</strong> (ex. transição do trovadorismo ao humanismo e classicismo), <strong>música</strong> (como chave histórica e cultural, na reflexão de Ricardo da Costa / Ruiz-Domènec), <strong>arquitetura</strong> e <strong>pintura</strong>, com nomes e referências como Leonardo da Vinci, Michelangelo, Donatello, Sandro Botticelli, Rafael Sanzio e Sofonisba Anguissola.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== SOCIOLOGIA ==================== -->
+  <div id="sec-socio" class="section-block">
+    <div class="discipline-header socio">
+      <h2>SOCIOLOGIA – 4º Bimestre (1ª Série)</h2>
+      <span>Capítulo 6: Cultura • Perspectiva, Valores, Objetivos, Normas, Subcultura e Contracultura</span>
+    </div>
+
+    <!-- INTEGRADA 1 SOCIOLOGIA: CULTURA COMO PERSPECTIVA -->
+    <div class="card socio-card">
+      <h3>Integrada 1: Cultura como Perspectiva, Conjunto de Verdades, Valores, Objetivos e Normas</h3>
+      <span class="ref-tag socio-tag">Referência: Cultura como Perspectiva 1S 4Bim.pptx + Subcultura e Contracultura 1S 4Bim.pptx (Cap. 6) + Conceito de Cultura & Mapa Mental</span>
+
+      <h4>1. Cultura como Perspectiva Aprendida, Herança Social e Conjunto de Verdades</h4>
+      <p>No Capítulo 6, a <strong>cultura</strong> é entendida como uma perspectiva comum de mundo aprendida por meio da interação social e transmitida como <strong>herança social</strong> na vivência humana, englobando dimensões materiais/tangíveis (objetos, símbolos) e imateriais/intangíveis (ideias, regras, crenças).</p>
+      <ul>
+        <li><strong>Cultura como conjunto de verdades:</strong> Grupos e sociedades compartilham crenças e afirmações tomadas como verdadeiras no cotidiano (exemplificadas em aula por frases correntes como <em>"O futebol é o melhor esporte"</em>, <em>"O trabalho dignifica o homem"</em>, <em>"Deus existe"</em>, entre outras), evidenciando a força da vida social naquilo que julgamos verdadeiro.</li>
+      </ul>
+
+      <h4>2. Valores, Objetivos e Normas Culturais</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Elemento Cultural</th>
+            <th>Definição e Papel na Ação Social</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Valores</strong></td>
+            <td>Compromissos de longo prazo, preferências fortes e princípios organizadores que orientam a ação humana e social (visíveis nas práticas e ações concretas do grupo).</td>
+          </tr>
+          <tr>
+            <td><strong>Objetivos</strong></td>
+            <td>Metas de curto prazo de um indivíduo ou organização social em situações específicas; ao serem alcançados, são substituídos por novos objetivos.</td>
+          </tr>
+          <tr>
+            <td><strong>Normas</strong></td>
+            <td>Expectativas de comportamento, regras, leis e modos esperados de agir ("jeito certo") criados num grupo ou sociedade e empregados como meios para atingir fins/objetivos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- INTEGRADA 2 SOCIOLOGIA: SUBCULTURA E CONTRACULTURA -->
+    <div class="card socio-card">
+      <h3>Integrada 2: Cultura Dominante, Subcultura, Contracultura, Aculturação e Etnocentrismo</h3>
+      <span class="ref-tag socio-tag">Referência: Subcultura e Contracultura 1S 4Bim.pptx + Subcultura e Contracultura.pdf + Cultura Mapa Mental.png</span>
+
+      <h4>1. Subcultura e Contracultura em Relação à Cultura Dominante</h4>
+      <div class="grid-2">
+        <div class="mini-box">
+          <strong class="title">Subcultura</strong>
+          <ul>
+            <li>Cultura de grupo inserida dentro de uma cultura maior/dominante, com identidade, estilo, linguagem ou regras próprias, mas que em geral não se opõe frontalmente à cultura dominante nem protesta contra suas bases gerais.</li>
+            <li>Pode surgir em torno de gostos, hobbies, grupos juvenis, espaços acadêmicos ou dinâmicas organizacionais.</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <strong class="title">Contracultura</strong>
+          <ul>
+            <li>Cultura de grupo que se coloca em oposição ou contestação ativa à cultura dominante, rejeitando ou buscando transformar normas, valores e arranjos estabelecidos (como no exemplo histórico do movimento hippie durante a Guerra do Vietnã, ou movimentos como punk e rock mencionados no material de apoio).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>2. Construção da Realidade, Aculturação, Relativismo Cultural e Etnocentrismo</h4>
+      <ul>
+        <li><strong>A cultura molda a realidade e está em mudança:</strong> A cultura influencia nossas ações, organiza a vida social, "constrói" a forma como enxergamos o mundo e se transforma ao longo do tempo e pelo contato entre grupos (processo de <strong>aculturação</strong>).</li>
+        <li><strong>Etnocentrismo vs. Relativismo Cultural:</strong> Julgar que a única forma aceitável de viver ou de cultura é a própria constitui o <strong>etnocentrismo</strong>; já o <strong>relativismo cultural</strong> (destacado no mapa mental) busca compreender a cultura do outro a partir de seu próprio contexto e ponto de vista, sem estereótipos.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Roteiro de Estudo no Livro (Cap. 6):</strong> As aulas orientam a leitura e o resumo no caderno das <strong>pp. 103–105</strong> (perspectiva/herança social), <strong>pp. 106–108</strong> (conjunto de verdades), <strong>pp. 108–114</strong> (valores, objetivos e normas) e <strong>pp. 114–117</strong> (cultura dominante, subcultura, contracultura e etnocentrismo).
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SIMULADO INTERATIVO ==================== -->
+  <div id="sec-simulado" class="section-block">
+    <div class="discipline-header simulado">
+      <h2>SIMULADO INTERATIVO DE REVISÃO</h2>
+      <span>20 Questões (10 de Filosofia + 10 de Sociologia) • Gabarito Comentado</span>
+    </div>
+
+    <div class="score-box">
+      <div>
+        <strong>Desempenho:</strong> <span id="score-text">0 de 20 respondidas (0 acertos)</span>
+      </div>
+      <button class="reset-btn" onclick="resetQuiz()">Reiniciar Simulado</button>
+    </div>
+
+    <div id="quiz-container"></div>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  // ================= FILOSOFIA (10 QUESTÕES) =================
+  {
+    area: "Filosofia • Renascimento (Religião e Política)",
+    q: "1. Segundo a aula de abertura do Renascimento (Capítulo 14), onde o movimento ganha impulso inicial a partir do século XIV e quais transformações o acompanham?",
+    options: [
+      "a) No norte da Itália (como Florença), em meio ao crescimento comercial/urbano, surgimento da burguesia e dos bancos, centralização dos Estados nacionais, expansão marítima, invenção da imprensa e valorização da Antiguidade clássica.",
+      "b) Exclusivamente na Escandinávia do século XIX, sem relação com o comércio urbano ou a cultura clássica.",
+      "c) Na Grécia antiga antes do surgimento da escrita e da filosofia.",
+      "d) Apenas no século XXI com a criação da internet."
+    ],
+    answer: 0,
+    explanation: "Correta: A. O material destaca o norte da Itália a partir do século XIV e as transformações econômicas, políticas, técnicas e culturais da transição para a Idade Moderna."
+  },
+  {
+    area: "Filosofia • Renascimento (Religião e Política)",
+    q: "2. Na filosofia renascentista estudada na Integrada 1, o que marca a relação com a Antiguidade clássica?",
+    options: [
+      "a) A busca e o resgate das tradições filosóficas gregas e romanas (como neoplatonismo, aristotelismo renascentista, neoepicurismo, ceticismo e correntes herméticas) em contraste com os esquemas medievais.",
+      "b) A proibição total de ler qualquer autor antigo.",
+      "c) A redução da filosofia apenas à astrologia medieval.",
+      "d) A negação de que tenha ocorrido qualquer mudança em relação à Idade Média."
+    ],
+    answer: 0,
+    explanation: "Correta: A. A aula aponta o retorno às fontes e correntes clássicas no Renascimento."
+  },
+  {
+    area: "Filosofia • Renascimento (Religião e Política)",
+    q: "3. Quais princípios centrais são associados a Martinho Lutero na Reforma Protestante segundo a apresentação?",
+    options: [
+      "a) Sola scriptura (Escritura como regra de fé e livre exame), sola fide ('justificação pela fé'), rejeição da primazia papal e redução aos sacramentos de batismo e eucaristia.",
+      "b) A defesa da venda de indulgências como única via de salvação e o reforço da infalibilidade papal.",
+      "c) A substituição do cristianismo pelo politeísmo romano.",
+      "d) A criação de sete novos sacramentos obrigatórios."
+    ],
+    answer: 0,
+    explanation: "Correta: A. Esses pontos resumem os ensinamentos de Lutero listados no slide da aula."
+  },
+  {
+    area: "Filosofia • Renascimento (Religião e Política)",
+    q: "4. Qual crítica e proposta religiosa se destacam em Erasmo de Roterdã na aula sobre Reforma Protestante?",
+    options: [
+      "a) A crítica às disputas metafísicas dialético-aristotélicas da Escolástica e a defesa de uma fé vivencial e sincera, centrada na caridade/amor, esperança e retorno à Bíblia.",
+      "b) A defesa de que a religião deve ser apenas um conjunto de disputas lógicas sem prática.",
+      "c) A condenação da leitura da Bíblia por qualquer pessoa.",
+      "d) A proposta de abolir toda moralidade."
+    ],
+    answer: 0,
+    explanation: "Correta: A. Erasmo é apresentado na aula como crítico da dialética escolástica excessiva e defensor de uma fé prática e bíblica."
+  },
+  {
+    area: "Filosofia • Renascimento (Religião e Política)",
+    q: "5. Entre calvinismo e anglicanismo, qual diferença organizacional é apontada na aula?",
+    options: [
+      "a) No calvinismo, o governo da Igreja é exercido por presbíteros/anciãos em conselho local; no anglicanismo, o governo eclesiástico está nas mãos dos bispos (episcopado).",
+      "b) Ambos rejeitam a Bíblia e defendem o governo exclusivo do imperador romano.",
+      "c) O anglicanismo não possui bispos e o calvinismo é governado exclusivamente pelo Papa.",
+      "d) Não há qualquer diferença entre ambos segundo o slide."
+    ],
+    answer: 0,
+    explanation: "Correta: A. O slide contrapõe o governo presbiteriano/colegiado em Calvino ao episcopado anglicano."
+  },
+  {
+    area: "Filosofia • Renascimento (Ciência e Arte)",
+    q: "6. Qual cronologia e marco astronômico iniciam a Revolução Científica na apresentação?",
+    options: [
+      "a) A publicação de 'De revolutionibus' por Nicolau Copérnico em 1543, propondo o heliocentrismo no lugar do geocentrismo.",
+      "b) A publicação dos 'Principia' por Galileu Galilei em 1905.",
+      "c) A invenção do telescópio por Aristóteles no século IV a.C.",
+      "d) A descoberta da América em 1992."
+    ],
+    answer: 0,
+    explanation: "Correta: A. O slide destaca Copérnico em 1543 e o heliocentrismo como marco inicial da cronologia."
+  },
+  {
+    area: "Filosofia • Renascimento (Ciência e Arte)",
+    q: "7. Como a aula caracteriza Galileu Galilei e Isaac Newton no âmbito da Nova Ciência?",
+    options: [
+      "a) Galileu destaca a matematização da natureza e a observação/experimentação; Newton estrutura a mecânica clássica em 'Principia' (1687), vendo o universo como uma grande máquina.",
+      "b) Ambos rejeitaram a matemática e defenderam que o universo é caótico e incognoscível.",
+      "c) Galileu escreveu 'Principia' em 1687 e Newton propôs o geocentrismo em 1400.",
+      "d) Ambos se dedicaram apenas à pintura a óleo."
+    ],
+    answer: 0,
+    explanation: "Correta: A. O material ressalta a matematização da natureza em Galileu e a mecânica clássica/'grande máquina' em Newton."
+  },
+  {
+    area: "Filosofia • Renascimento (Ciência e Arte)",
+    q: "8. Quais são três características da Ciência Moderna apontadas no slide da Aula 1 (Ciência e Arte)?",
+    options: [
+      "a) Ser quantitativa (em vez de apenas qualitativa), metodológica (procedimento para conclusões verdadeiras) e prática/utilitária/experimental/indutiva.",
+      "b) Ser puramente mística, secreta e avessa a qualquer método.",
+      "c) Basear-se apenas em boatos sem experimentação ou verificação.",
+      "d) Substituir qualquer observação por adivinhação."
+    ],
+    answer: 0,
+    explanation: "Correta: A. Essas características sintetizam a visão de ciência moderna exposta na aula."
+  },
+  {
+    area: "Filosofia • Renascimento (Ciência e Arte)",
+    q: "9. O que expressa o 'Homem Vitruviano' de Leonardo da Vinci (1490) no contexto renascentista?",
+    options: [
+      "a) O ideal clássico de proporção, harmonia e geometria (círculo e quadrado) articulado ao humanismo e ao antropocentrismo.",
+      "b) A rejeição de qualquer proporção ou medida geométrica na arte.",
+      "c) Uma caricatura medieval sem relação com proporções ou humanismo.",
+      "d) Uma escultura em mármore do século I a.C."
+    ],
+    answer: 0,
+    explanation: "Correta: A. O texto de apoio vincula o Homem Vitruviano às proporções, à geometria e ao antropocentrismo/humanismo renascentista."
+  },
+  {
+    area: "Filosofia • Renascimento (Ciência e Arte)",
+    q: "10. Na Aula 3 (Ciência e Arte), qual argumento é trazido a partir da reflexão do historiador Ricardo da Costa (e Ruiz-Domènec)?",
+    options: [
+      "a) A importância de incluir as artes — como a música, a literatura, a pintura e a arquitetura — na compreensão histórica e cultural do tempo, para além apenas de economia e política.",
+      "b) Que a música e as artes não têm qualquer relevância para compreender o passado.",
+      "c) Que a história só pode ser estudada por meio de tabelas financeiras.",
+      "d) Que a música surgiu apenas no século XX."
+    ],
+    answer: 0,
+    explanation: "Correta: A. Tanto o slide quanto o texto de Ricardo da Costa destacam o papel das artes (e especialmente da música) para compreender o passado."
+  },
+
+  // ================= SOCIOLOGIA (10 QUESTÕES) =================
+  {
+    area: "Sociologia • Cultura como Perspectiva",
+    q: "11. Segundo a Aula 1 (Cultura como Perspectiva, Capítulo 6), como a cultura é adquirida e transmitida?",
+    options: [
+      "a) É aprendida por meio da interação social e constitui uma herança social adquirida na vivência humana.",
+      "b) É herdada exclusivamente pelo código genético antes do nascimento.",
+      "c) Surge espontaneamente sem qualquer contato ou convivência social.",
+      "d) Permanece idêntica em todos os grupos humanos sem aprendizado."
+    ],
+    answer: 0,
+    explanation: "Correta: A. Os slides definem a cultura como aprendida na interação social e como herança social."
+  },
+  {
+    area: "Sociologia • Cultura como Perspectiva",
+    q: "12. Na Aula 2 (Cultura como um Conjunto de Verdades), o que ilustram frases como 'O futebol é o melhor esporte' ou 'O trabalho dignifica o homem'?",
+    options: [
+      "a) Como a cultura opera como um conjunto de verdades compartilhadas e reforçadas pelo grupo social e pela sociedade naquilo que julgamos verdadeiro.",
+      "b) Que frases cotidianas não têm qualquer ligação com a vida em grupo.",
+      "c) Que todas as pessoas do planeta têm exatamente as mesmas crenças absolutas.",
+      "d) Um fenômeno restrito às ciências exatas."
+    ],
+    answer: 0,
+    explanation: "Correta: A. A aula mostra como crenças e afirmações tomadas como verdadeiras se apoiam na força do grupo e da sociedade."
+  },
+  {
+    area: "Sociologia • Cultura como Perspectiva",
+    q: "13. Como a aula de Sociologia (Capítulo 6) diferencia 'valores' de 'objetivos'?",
+    options: [
+      "a) Valores são compromissos de longo prazo e princípios organizadores da ação; objetivos são metas de curto prazo em situações específicas que mudam quando atingidos.",
+      "b) Objetivos são eternos e imutáveis; valores são metas momentâneas descartadas em poucos minutos.",
+      "c) Valores e objetivos significam exatamente a mesma coisa sem diferença de prazo ou função.",
+      "d) Objetivos existem apenas em empresas; valores não existem na vida social."
+    ],
+    answer: 0,
+    explanation: "Correta: A. Os slides distinguem valores (compromisso de longo prazo / princípio organizador) de objetivos (meta de curto prazo)."
+  },
+  {
+    area: "Sociologia • Cultura como Perspectiva",
+    q: "14. O que são 'normas' na definição apresentada no Capítulo 6?",
+    options: [
+      "a) Expectativas de comportamento, regras, leis e modos esperados de agir ('jeito certo') criados num grupo ou sociedade como meios para atingir fins.",
+      "b) Meras curiosidades individuais sem qualquer expectativa coletiva.",
+      "c) Leis da física que independem de grupos ou sociedades.",
+      "d) A ausência completa de regras na convivência."
+    ],
+    answer: 0,
+    explanation: "Correta: A. A aula define norma como expectativa de comportamento/regra social e meio para atingir um objetivo."
+  },
+  {
+    area: "Sociologia • Cultura como Perspectiva",
+    q: "15. Segundo o texto 'Conceito de Cultura' e o mapa mental, qual é a diferença entre aspectos tangíveis/materiais e intangíveis/imateriais da cultura?",
+    options: [
+      "a) Os tangíveis/materiais envolvem objetos, bens e símbolos concretos; os intangíveis/imateriais envolvem ideias, valores, normas e crenças.",
+      "b) Os materiais são apenas pensamentos; os imateriais são apenas ferramentas físicas.",
+      "c) Apenas os aspectos materiais fazem parte da cultura.",
+      "d) Não há diferença entre bens materiais e normas ou valores."
+    ],
+    answer: 0,
+    explanation: "Correta: A. A cultura abrange tanto elementos materiais/tangíveis quanto simbólicos/intangíveis."
+  },
+  {
+    area: "Sociologia • Subcultura e Contracultura",
+    q: "16. Qual é a diferença central entre 'subcultura' e 'contracultura' segundo os materiais do 4º Bimestre?",
+    options: [
+      "a) Subcultura é um grupo cultural dentro de uma cultura maior com identidade ou regras próprias sem oposição frontal às normas gerais; contracultura envolve oposição ou contestação ativa à cultura dominante.",
+      "b) Subcultura é sempre violenta e ilegal; contracultura é sempre uma regra oficial do Estado.",
+      "c) Não existe diferença alguma entre subcultura e contracultura.",
+      "d) Contracultura é apenas um estilo de roupa corporativa."
+    ],
+    answer: 0,
+    explanation: "Correta: A. Os materiais distinguem a subcultura (cultura de grupo inserida na cultura maior) da contracultura (contestação/oposição à cultura dominante)."
+  },
+  {
+    area: "Sociologia • Subcultura e Contracultura",
+    q: "17. Qual exemplo histórico de contracultura é citado no texto de apoio 'Subcultura e Contracultura'?",
+    options: [
+      "a) O movimento hippie (como no contexto de protesto durante a Guerra do Vietnã), além de movimentos como punk e rock mencionados no texto sobre mudança cultural.",
+      "b) A assinatura de um contrato bancário rotineiro.",
+      "c) O uso de uniforme escolar padrão.",
+      "d) A leitura do boletim meteorológico."
+    ],
+    answer: 0,
+    explanation: "Correta: A. O texto cita o movimento hippie durante a Guerra do Vietnã como exemplo de contracultura."
+  },
+  {
+    area: "Sociologia • Subcultura e Contracultura",
+    q: "18. O que caracteriza o 'etnocentrismo' resumido no slide final da aula?",
+    options: [
+      "a) Julgar que a única forma aceitável de cultura ou de viver é a própria cultura.",
+      "b) Procurar compreender outras culturas a partir de seus próprios contextos sem julgamentos apressados.",
+      "c) Aceitar todas as diferenças culturais sem qualquer comparação.",
+      "d) Estudar apenas a história da arquitetura gótica."
+    ],
+    answer: 0,
+    explanation: "Correta: A. O slide define o etnocentrismo como o julgamento de que a própria cultura é a única forma aceitável."
+  },
+  {
+    area: "Sociologia • Subcultura e Contracultura",
+    q: "19. O que expressam os conceitos de 'relativismo cultural' e 'aculturação' no mapa mental de Cultura?",
+    options: [
+      "a) Relativismo cultural: compreender a cultura do outro sob seu ponto de vista, sem estereótipos; aculturação: mudanças resultantes do contato entre dois ou mais grupos.",
+      "b) Relativismo cultural: impor a própria cultura à força; aculturação: isolamento absoluto sem contato com outros grupos.",
+      "c) Ambos significam a extinção de todas as línguas.",
+      "d) São conceitos exclusivos da biologia celular."
+    ],
+    answer: 0,
+    explanation: "Correta: A. O mapa mental resume relativismo cultural e aculturação exatamente nesses termos."
+  },
+  {
+    area: "Sociologia • Subcultura e Contracultura",
+    q: "20. Em síntese, o que afirma o resumo do Capítulo 6 sobre a cultura na vida social?",
+    options: [
+      "a) Que a cultura influencia o que fazemos, importa para a organização social, molda/'constrói' a forma como enxergamos o mundo e está sujeita a transformações.",
+      "b) Que a cultura é totalmente estática e não influencia comportamentos nem a organização social.",
+      "c) Que a cultura existe apenas nos livros didáticos, sem efeito na vida cotidiana.",
+      "d) Que a cultura substitui a necessidade de interação social."
+    ],
+    answer: 0,
+    explanation: "Correta: A. O resumo final sintetiza esses quatro pontos fundamentais sobre a cultura."
+  }
+];
+
+let answeredCount = 0;
+let correctCount = 0;
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  questions.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-item';
+    div.innerHTML = `
+      <div class="quiz-meta">${item.area}</div>
+      <div class="quiz-question">${item.q}</div>
+      <div class="options" id="opts-${idx}">
+        ${item.options.map((opt, oIdx) => `
+          <button class="option-btn" onclick="checkAnswer(${idx}, ${oIdx}, this)">${opt}</button>
+        `).join('')}
+      </div>
+      <div class="feedback" id="fb-${idx}">${item.explanation}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function checkAnswer(qIdx, selectedIdx, btn) {
+  const item = questions[qIdx];
+  const optsDiv = document.getElementById(`opts-${qIdx}`);
+  const buttons = optsDiv.querySelectorAll('.option-btn');
+  const fb = document.getElementById(`fb-${qIdx}`);
+
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if (i === item.answer) b.classList.add('correct');
+  });
+
+  if (selectedIdx === item.answer) {
+    correctCount++;
+  } else {
+    btn.classList.add('wrong');
+  }
+  answeredCount++;
+  fb.classList.add('show');
+  updateScore();
+}
+
+function updateScore() {
+  document.getElementById('score-text').textContent =
+    `${answeredCount} de ${questions.length} respondidas (${correctCount} acertos)`;
+}
+
+function resetQuiz() {
+  answeredCount = 0;
+  correctCount = 0;
+  updateScore();
+  renderQuiz();
+}
+
+function filterSection(target, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const filo = document.getElementById('sec-filo');
+  const socio = document.getElementById('sec-socio');
+  const sim = document.getElementById('sec-simulado');
+
+  if (target === 'all') {
+    filo.classList.remove('hidden');
+    socio.classList.remove('hidden');
+    sim.classList.remove('hidden');
+  } else if (target === 'filo') {
+    filo.classList.remove('hidden');
+    socio.classList.add('hidden');
+    sim.classList.add('hidden');
+  } else if (target === 'socio') {
+    filo.classList.add('hidden');
+    socio.classList.remove('hidden');
+    sim.classList.add('hidden');
+  } else if (target === 'simulado') {
+    filo.classList.add('hidden');
+    socio.classList.add('hidden');
+    sim.classList.remove('hidden');
+  }
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
